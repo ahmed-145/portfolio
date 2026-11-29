@@ -320,8 +320,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
     stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
     stats: [
-      { value: "2,159", label: "req/sec" },
-      { value: "0", label: "failed requests" },
+      { value: "1,752", label: "req/sec" },
+      { value: "68ms", label: "P95 latency" },
       { value: "99.93%", label: "request success" },
     ],
     overview:
@@ -374,9 +374,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     results: [
-      "2,159 req/sec at 10 concurrent users, 0 failed requests, under k6 load test",
+      "1,752 req/sec at 100 concurrent users, 0 real failed requests, Apache Bench on POST /api/shorten",
       "99.93% request success over a 10-minute sustained run",
-      "P50 32ms, max 169ms response time during the run",
+      "P95 68ms at 100 users, 13ms at 10 users; up from 4.8s P95 before the cache and write batching",
       "Terraform IaC provisions the full environment from scratch in under 10 minutes",
       "Multi-channel alerting: Slack, Email, Discord on threshold breach",
       "Zero critical vulnerabilities in security audit",
