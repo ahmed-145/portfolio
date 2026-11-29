@@ -19,7 +19,7 @@ const COMMANDS: Record<string, string[]> = {
     "decodesound/    → ai sdk music translator · groq + whisper",
     "minutemark/     → ai exam grading, validated vs humans",
     "kasane/         → japanese color palette tool · ai text-to-palette",
-    "url-shortener/  → devops capstone, 2159 req/sec",
+    "url-shortener/  → devops capstone, 1752 req/sec",
     "redis/          → built from scratch in rust",
   ],
   "cat skills.txt": [
@@ -150,7 +150,7 @@ export default function About() {
               GPT-5.5 at $0, shipped four prototypes to{" "}
               <span className="text-[#6366f1] font-medium">NBK Egypt&apos;s</span> internal teams,
               and delivered a full observability stack handling{" "}
-              <span className="text-[#f4f4f5]">2,159 req/sec</span> at 10 concurrent users under
+              <span className="text-[#f4f4f5]">1,752 req/sec</span> at 100 concurrent users under
               Egypt&apos;s nationally sponsored{" "}
               <span className="text-[#6366f1] font-medium">DEPI program</span>.
             </p>
