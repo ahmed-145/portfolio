@@ -7,7 +7,7 @@ type Stat = { value: number; suffix?: string; label: string; duration: number };
 const stats: Stat[] = [
   { value: 10, label: "projects shipped", duration: 700 },
   { value: 3147, suffix: "+", label: "automated tests", duration: 1100 },
-  { value: 2159, suffix: " req/s", label: "throughput, 10 concurrent users", duration: 1400 },
+  { value: 1752, suffix: " req/s", label: "throughput, 100 concurrent users", duration: 1400 },
   { value: 255, suffix: "+", label: "leetcode solved", duration: 900 },
 ];
 
