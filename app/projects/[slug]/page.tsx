@@ -320,9 +320,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
     stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
     stats: [
-      { value: "2,715", label: "req/sec" },
-      { value: "99.93%", label: "uptime" },
-      { value: "62ms", label: "P95 latency" },
+      { value: "2,159", label: "req/sec" },
+      { value: "0", label: "failed requests" },
+      { value: "99.93%", label: "request success" },
     ],
     overview:
       "The capstone project for Egypt's nationally sponsored DEPI DevOps program. The goal: demonstrate production-grade engineering across the full stack — not just that the application works, but that it operates reliably at scale with full observability.",
@@ -374,9 +374,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     results: [
-      "2,715 req/sec sustained throughput under k6 load test",
-      "99.93% uptime across the testing period",
-      "P95 response time of 62ms at full load",
+      "2,159 req/sec at 10 concurrent users, 0 failed requests, under k6 load test",
+      "99.93% request success over a 10-minute sustained run",
+      "P50 32ms, max 169ms response time during the run",
       "Terraform IaC provisions the full environment from scratch in under 10 minutes",
       "Multi-channel alerting: Slack, Email, Discord on threshold breach",
       "Zero critical vulnerabilities in security audit",
