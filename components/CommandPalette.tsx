@@ -32,7 +32,7 @@ const PROJECTS = [
   { id: "decodesound", label: "DecodedSound", subtitle: "AI SDK music translator · Next.js 15, Groq, Whisper", href: "https://github.com/ahmed-145/DecodedSound", github: "https://github.com/ahmed-145/DecodedSound" },
   { id: "kasane", label: "Kasane", subtitle: "AI Japanese color palette tool · Next.js 14, Groq", href: "https://github.com/ahmed-145/kasane", github: "https://github.com/ahmed-145/kasane" },
   { id: "minutemark", label: "MinuteMark", subtitle: "AI exam grading · FastAPI, Groq, Gemini", href: "/projects/minutemark", github: "https://github.com/ahmed-145/MinuteMark" },
-  { id: "url-shortener", label: "URL Shortener", subtitle: "DevOps capstone · K8s, Terraform, Prometheus · 2,715 req/sec", href: "/projects/url-shortener", github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring" },
+  { id: "url-shortener", label: "URL Shortener", subtitle: "DevOps capstone · K8s, Terraform, Prometheus · 2,159 req/s", href: "/projects/url-shortener", github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring" },
   { id: "redis-from-scratch", label: "Redis from Scratch", subtitle: "Key-value store · Pure Rust", href: "/projects/redis-from-scratch", github: "https://github.com/ahmed-145/REDIS_RUST" },
 ];
 
@@ -318,4 +318,3 @@ export default function CommandPalette() {
     </div>
   );
 }
-
