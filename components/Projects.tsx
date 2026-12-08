@@ -16,6 +16,7 @@ interface Project {
   description: string;
   stack: string[];
   github: string;
+  demo?: string;
   caseStudy?: string;
 }
 
@@ -25,6 +26,17 @@ const BADGE_STYLES: Record<BadgeColor, string> = {
 };
 
 const featured: Project[] = [
+  {
+    name: "oncall-triage-agent",
+    badge: "LIVE DEMO",
+    badgeColor: "cyan",
+    oneliner: "Kubernetes incident triage agent — ranks the likely cause and writes a report for whoever is on call.",
+    description:
+      "Alertmanager sends alerts to a FastAPI service that collects read-only evidence from Prometheus, Loki and the Kubernetes API, ranks the likely causes, and writes a Markdown report with a proposed command and rollback for a human to review. Rules do the ranking and a small local model is optional. On the live benchmark it ranked the expected cause first in all 8 injected faults using zero model tokens, and the replay fixtures score 8 of 10 top-1. Runs as a kind cluster demo with Grafana dashboards, and three replay cases answer on the free Vercel deployment.",
+    stack: ["Python", "FastAPI", "LangGraph", "Kubernetes", "Prometheus", "Loki"],
+    github: "https://github.com/ahmed-145/oncall-triage-agent",
+    demo: "https://oncall-triage-agent.vercel.app/docs",
+  },
   {
     name: "Kim",
     badge: "CO-BUILT",
@@ -43,7 +55,7 @@ const featured: Project[] = [
     badgeColor: "amber",
     oneliner: "Production-ready URL shortener with enterprise-grade monitoring, alerting, and infrastructure as code.",
     description:
-      "Built a complete DevOps-first system delivering 1,752 req/sec (P95 68ms) at 100 concurrent users, 0 real failed requests, 99.93% request success over a 10-minute sustained run, measured with Apache Bench on POST /api/shorten. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and load testing with Apache Bench and k6. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
+      "Built a complete DevOps-first system delivering 1,752 req/sec (P95 68ms) at 100 concurrent users, 0 real failed requests, measured with Apache Bench on POST /api/shorten. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and load testing with Apache Bench and k6. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
     stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
     github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
     caseStudy: "/projects/url-shortener",
@@ -143,6 +155,18 @@ function ProjectPane({ project }: { project: Project }) {
           <ExternalLink size={12} />
           GitHub <span className="arrow">→</span>
         </a>
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#71717a] hover:text-[#6366f1]"
+            style={{ transition: "color 160ms var(--ease-out)" }}
+          >
+            <ExternalLink size={12} />
+            Live demo <span className="arrow">→</span>
+          </a>
+        )}
         {project.caseStudy && (
           <Link
             href={project.caseStudy}
