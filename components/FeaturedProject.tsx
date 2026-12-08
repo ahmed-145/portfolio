@@ -57,12 +57,17 @@ export default function FeaturedProject() {
           </div>
 
           {/* Description */}
-          <p className="text-[#a1a1aa] text-base leading-relaxed max-w-3xl mb-8">
+          <p className="text-[#a1a1aa] text-base leading-relaxed max-w-3xl mb-3">
             A fully deterministic security scanner — no LLM in the detection path. Self-evaluated on the
             public RealVuln 2026 benchmark (not officially submitted or listed): 58.8% recall, beating every
             traditional scanner and edging the GPT-5.5 mean (58.2%), at $0 and with the same auditable answer
             every run. It proves the findings it surfaces are real by firing a live exploit
             in a Docker sandbox, then signs every scan with ECDSA-P256 + post-quantum Dilithium3. Built solo.
+          </p>
+
+          <p className="font-mono text-xs text-[#71717a] leading-relaxed max-w-3xl mb-8">
+            Recall is measured two ways, both self-evaluated: 58.8% across the 22 RealVuln 2026 apps, and 8 of
+            20 on the pre-registered CVE battery (all 8 that static analysis can detect).
           </p>
 
           {/* Stats */}
