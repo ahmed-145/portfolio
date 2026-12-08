@@ -8,7 +8,7 @@ const COMMANDS: Record<string, string[]> = {
   whoami: [
     "ahmed mahmoud abbas",
     "backend & devops engineer · cairo, egypt · utc+2",
-    "nbu egypt intern · depi graduate · icpc competitor",
+    "nbk egypt intern · depi graduate · icpc competitor",
   ],
   "ls projects/": [
     "acr-qa/         → deterministic security scanner · beats gpt-5.5 at $0",
@@ -47,7 +47,7 @@ const COMMANDS: Record<string, string[]> = {
     "PING opportunity (available@now) 56 bytes of data.",
     "64 bytes seq=0 ttl=64 time=0ms  (already here)",
     "---",
-    "→ open to senior/mid backend & devops roles",
+    "→ open to backend, devops & sre roles",
     "→ ahmedabbass871@gmail.com",
     "→ response time: fast",
   ],
@@ -145,8 +145,9 @@ export default function About() {
           {/* Bio text */}
           <div className="space-y-5 text-[#a1a1aa] leading-relaxed text-base">
             <p>
-              Backend and DevOps engineer with production experience across banking, compliance,
-              and infrastructure. Built a deterministic security scanner from scratch that out-recalls
+              Recent Computer Science graduate (June 2026) with hands-on experience from
+              internships and projects across banking, compliance, and infrastructure.
+              Built a deterministic security scanner from scratch that out-recalls
               GPT-5.5 at $0, shipped four prototypes to{" "}
               <span className="text-[#6366f1] font-medium">NBK Egypt&apos;s</span> internal teams,
               and delivered a full observability stack handling{" "}
@@ -155,8 +156,8 @@ export default function About() {
               <span className="text-[#6366f1] font-medium">DEPI program</span>.
             </p>
             <p>
-              Selected for ICPC, Honorable Mention at ECPC 2024. Graduated June 2026 — available
-              now for the right opportunity.
+              Selected for ICPC, Honorable Mention at ECPC 2024. Available now on 14 days&apos;
+              notice for remote or on-site roles.
             </p>
             <p>
               I&apos;m drawn to systems where reliability isn&apos;t optional. Observability, fault
