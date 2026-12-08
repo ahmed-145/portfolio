@@ -15,7 +15,7 @@ const experience: ExperienceEntry[] = [
   {
     company: "Raya IT",
     role: "Automation & Agentic AI Trainee",
-    duration: "Nov 2026 – Present",
+    duration: "September 2026 – Present",
     location: "Cairo, Egypt",
     note: "RTU program",
     bullets: [
