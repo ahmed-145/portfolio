@@ -35,7 +35,7 @@ const featured: Project[] = [
       "Alertmanager sends alerts to a FastAPI service that collects read-only evidence from Prometheus, Loki and the Kubernetes API, ranks the likely causes, and writes a Markdown report with a proposed command and rollback for a human to review. Rules do the ranking and a small local model is optional. On the live benchmark it ranked the expected cause first in all 8 injected faults using zero model tokens, and the replay fixtures score 8 of 10 top-1. Runs as a kind cluster demo with Grafana dashboards, and three replay cases answer on the free Vercel deployment.",
     stack: ["Python", "FastAPI", "LangGraph", "Kubernetes", "Prometheus", "Loki"],
     github: "https://github.com/ahmed-145/oncall-triage-agent",
-    demo: "https://oncall-triage-agent.vercel.app/docs",
+    demo: "https://oncall-triage-agent.vercel.app",
   },
   {
     name: "Kim",
