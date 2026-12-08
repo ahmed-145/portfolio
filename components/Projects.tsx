@@ -97,7 +97,7 @@ const moreWork: { name: string; stack: string[]; github?: string; note?: string 
   { name: "DecodedSound", stack: ["Next.js 15", "TypeScript", "Groq", "Whisper", "Prisma"], github: "https://github.com/ahmed-145/DecodedSound" },
   { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], note: "PRIVATE" },
   { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], note: "PRIVATE" },
-  { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/Essi" },
+  { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/essi-mcp" },
   { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], note: "PRIVATE" },
   { name: "QariAI", stack: ["Swift", "iOS", "WhisperKit"], github: "https://github.com/AmEgy/QariAI" },
   { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], note: "PRIVATE" },
