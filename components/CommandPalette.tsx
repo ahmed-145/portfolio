@@ -15,6 +15,7 @@ const NAV_SECTIONS = [
   { id: "hero", label: "Home", subtitle: "Back to top" },
   { id: "about", label: "About", subtitle: "Who I am" },
   { id: "featured", label: "Featured Project", subtitle: "ACR-QA — graduation project" },
+  { id: "open-source", label: "Open Source", subtitle: "Pull requests" },
   { id: "projects", label: "Projects", subtitle: "All projects" },
   { id: "recognition", label: "Recognition", subtitle: "Achievements & awards" },
   { id: "experience", label: "Experience", subtitle: "Work history" },

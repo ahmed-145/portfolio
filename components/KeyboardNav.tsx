@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 // Vim-style section navigation. Backend/DevOps audience speaks this language.
 const sections = [
-  "hero", "about", "featured", "projects",
+  "hero", "about", "featured", "open-source", "projects",
   "recognition", "experience", "skills", "currently", "contact",
 ];
 

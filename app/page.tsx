@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import MetricsBar from "@/components/MetricsBar";
 import About from "@/components/About";
 import FeaturedProject from "@/components/FeaturedProject";
+import OpenSource from "@/components/OpenSource";
 import Projects from "@/components/Projects";
 import Recognition from "@/components/Recognition";
 import Experience from "@/components/Experience";
@@ -26,6 +27,7 @@ export default function Home() {
       <MetricsBar />
       <About />
       <FeaturedProject />
+      <OpenSource />
       <Projects />
       <Recognition />
       <Experience />
