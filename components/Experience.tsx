@@ -13,16 +13,26 @@ interface ExperienceEntry {
 
 const experience: ExperienceEntry[] = [
   {
+    company: "Raya IT",
+    role: "Automation & Agentic AI Trainee",
+    duration: "September 2026 – Present",
+    location: "Cairo, Egypt",
+    note: "RTU program",
+    bullets: [
+      "Building IT automation and AI agent workflows.",
+    ],
+  },
+  {
     company: "Digital Egypt Pioneers Initiative (MCIT – EYouth)",
     role: "DevOps Engineering Trainee",
     duration: "Jun 2025 – Dec 2025",
     location: "Zamalek, Giza, Egypt",
     bullets: [
       "Selected for Egypt's nationally sponsored DevOps program under the Ministry of Communications and Information Technology.",
-      "Automated CI/CD pipelines with Git, Jenkins, and Docker — reduced deployment time by 40%.",
+      "Automated CI/CD pipelines with Git, Jenkins, and Docker.",
       "Built reusable IaC modules with Terraform and Ansible to provision 5+ environments.",
       "Deployed and monitored containerized microservices on Kubernetes with Prometheus and Grafana.",
-      "Capstone: production URL shortener with 3 Grafana dashboards, K8s HPA, Terraform IaC, CI/CD, and load tested at 2,715 req/sec (redirects, k6).",
+      "Capstone: production URL shortener with 3 Grafana dashboards, K8s HPA, Terraform IaC, CI/CD, and load tested at 1,752 req/sec at 100 concurrent users with 0 real failed requests (Apache Bench, POST /api/shorten).",
     ],
   },
   {

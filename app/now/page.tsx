@@ -13,13 +13,13 @@ const NOW_ENTRIES = [
       "Graduated BSc Computer Science (Software Engineering) from KSIU — June 2026. Actively looking for the right backend, DevOps, or SRE role, remote or on-site.",
       "ACR-QA is shipped and open-source — deterministic security scanner, #1 on RealVuln 2026 at 58.8% recall, beating GPT-5.5 at $0, with exploit-verified and cryptographically-signed findings. Graduation project defended.",
       "NBK Egypt R&D internship complete — delivered 4 AI/ML prototypes into a live banking environment over 6 weeks (extended by 2 weeks based on performance).",
-      "DEPI DevOps program complete — capstone URL shortener validated at 2,715 req/sec under k6 load test, full Prometheus/Grafana/K8s/Terraform stack.",
+      "DEPI DevOps program complete — capstone URL shortener validated at 1,752 req/sec at 100 concurrent users (Apache Bench), full Prometheus/Grafana/K8s/Terraform stack.",
     ],
   },
   {
     category: "building",
     items: [
-      "ferrum — pure Rust AI gateway (tokio + axum) targeting <500µs per-request overhead and 15× the throughput of Python gateways. Motivated by LLM agentic loops where Python's GIL compounds latency at scale.",
+      "ferrum — pure Rust AI gateway (tokio + axum) targeting <500µs per-request overhead and 15× the throughput of Python gateways (design targets, not yet measured). Motivated by LLM agentic loops where Python's GIL compounds latency at scale.",
       "Kim (co-built with Adam Maged) — cross-platform AI agent platform with full OS control, 27 MCP tools, multi-LLM support, and phone-to-PC task dispatch. Active development.",
       "ACR-QA maintenance — post-graduation cleanup, SLSA L3 provenance, Dilithium3 attestation hardening.",
     ],

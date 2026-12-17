@@ -3,6 +3,7 @@ import { useInView } from "@/hooks/useInView";
 import { useSpotlight } from "@/hooks/useSpotlight";
 
 const cards = [
+  { emoji: "🤖", text: "Automation & agentic AI trainee at Raya IT", sub: "building IT automation and AI agent workflows" as string | null },
   { emoji: "🏃", text: "Training for a full marathon", sub: null as string | null },
   { emoji: "⚡", text: "Sharpening algorithms in C++", sub: "NeetCode 150, currently on trees" as string | null },
   { emoji: "🇫🇷", text: "Learning French toward B2", sub: null as string | null },
@@ -53,3 +54,4 @@ export default function Currently() {
     </section>
   );
 }
+

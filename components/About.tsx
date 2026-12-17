@@ -8,18 +8,18 @@ const COMMANDS: Record<string, string[]> = {
   whoami: [
     "ahmed mahmoud abbas",
     "backend & devops engineer · cairo, egypt · utc+2",
-    "nbu egypt intern · depi graduate · icpc competitor",
+    "nbk egypt intern · depi graduate · icpc competitor",
   ],
   "ls projects/": [
     "acr-qa/         → deterministic security scanner · beats gpt-5.5 at $0",
-    "ferrum/         → pure rust ai gateway · <500µs overhead · in dev",
+    "ferrum/         → pure rust ai gateway · <500µs overhead (design target) · in dev",
     "kim/            → cross-platform ai agent (rust + python)",
     "cinegraph/      → semantic film discovery canvas",
     "nazir/          → linux ai agent platform · 10 phases shipped",
     "decodesound/    → ai sdk music translator · groq + whisper",
     "minutemark/     → ai exam grading, validated vs humans",
     "kasane/         → japanese color palette tool · ai text-to-palette",
-    "url-shortener/  → devops capstone, 2715 req/sec",
+    "url-shortener/  → devops capstone, 1752 req/sec",
     "redis/          → built from scratch in rust",
   ],
   "cat skills.txt": [
@@ -38,7 +38,7 @@ const COMMANDS: Record<string, string[]> = {
     "a1b2c3d (head) built redis from scratch in rust",
     "b2c3d4e shipped ferrum — pure rust ai gateway (in dev)",
     "f4e5d6c shipped kim — ai agent with full os control",
-    "7g8h9i0 acr-qa: #1 on realvuln (58.8%) · beats gpt-5.5 · 3,147 tests",
+    "7g8h9i0 acr-qa: #1 vs traditional sast on realvuln (58.8%) · edges gpt-5.5 mean · 3,142 tests",
     "j1k2l3m delivered 4 prototypes to nbk egypt r&d",
     "n4o5p6q icpc selected · ecpc 2024 honorable mention",
     "r7s8t9u graduated bsc cs · ksiu · june 2026",
@@ -47,7 +47,7 @@ const COMMANDS: Record<string, string[]> = {
     "PING opportunity (available@now) 56 bytes of data.",
     "64 bytes seq=0 ttl=64 time=0ms  (already here)",
     "---",
-    "→ open to senior/mid backend & devops roles",
+    "→ open to backend, devops & sre roles",
     "→ ahmedabbass871@gmail.com",
     "→ response time: fast",
   ],
@@ -145,18 +145,19 @@ export default function About() {
           {/* Bio text */}
           <div className="space-y-5 text-[#a1a1aa] leading-relaxed text-base">
             <p>
-              Backend and DevOps engineer with production experience across banking, compliance,
-              and infrastructure. Built a deterministic security scanner from scratch that out-recalls
+              Recent Computer Science graduate (June 2026) with hands-on experience from
+              internships and projects across banking, compliance, and infrastructure.
+              Built a deterministic security scanner from scratch that out-recalls
               GPT-5.5 at $0, shipped four prototypes to{" "}
               <span className="text-[#6366f1] font-medium">NBK Egypt&apos;s</span> internal teams,
               and delivered a full observability stack handling{" "}
-              <span className="text-[#f4f4f5]">2,715 req/sec</span> under Egypt&apos;s nationally
-              sponsored{" "}
+              <span className="text-[#f4f4f5]">1,752 req/sec</span> at 100 concurrent users under
+              Egypt&apos;s nationally sponsored{" "}
               <span className="text-[#6366f1] font-medium">DEPI program</span>.
             </p>
             <p>
-              Selected for ICPC, Honorable Mention at ECPC 2024. Graduated June 2026 — available
-              now for the right opportunity.
+              Selected for ICPC, Honorable Mention at ECPC 2024. Available now on 14 days&apos;
+              notice for remote or on-site roles.
             </p>
             <p>
               I&apos;m drawn to systems where reliability isn&apos;t optional. Observability, fault

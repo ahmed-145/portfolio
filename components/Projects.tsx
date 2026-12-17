@@ -16,6 +16,7 @@ interface Project {
   description: string;
   stack: string[];
   github: string;
+  demo?: string;
   caseStudy?: string;
 }
 
@@ -25,6 +26,17 @@ const BADGE_STYLES: Record<BadgeColor, string> = {
 };
 
 const featured: Project[] = [
+  {
+    name: "oncall-triage-agent",
+    badge: "LIVE DEMO",
+    badgeColor: "cyan",
+    oneliner: "Kubernetes incident triage agent — ranks the likely cause and writes a report for whoever is on call.",
+    description:
+      "Alertmanager sends alerts to a FastAPI service that collects read-only evidence from Prometheus, Loki and the Kubernetes API, ranks the likely causes, and writes a Markdown report with a proposed command and rollback for a human to review. Rules do the ranking and a small local model is optional. On the live benchmark it ranked the expected cause first in all 8 injected faults using zero model tokens, and the replay fixtures score 8 of 10 top-1. Runs as a kind cluster demo with Grafana dashboards, and three replay cases answer on the free Vercel deployment.",
+    stack: ["Python", "FastAPI", "LangGraph", "Kubernetes", "Prometheus", "Loki"],
+    github: "https://github.com/ahmed-145/oncall-triage-agent",
+    demo: "https://oncall-triage-agent.vercel.app",
+  },
   {
     name: "Kim",
     badge: "CO-BUILT",
@@ -43,7 +55,7 @@ const featured: Project[] = [
     badgeColor: "amber",
     oneliner: "Production-ready URL shortener with enterprise-grade monitoring, alerting, and infrastructure as code.",
     description:
-      "Built a complete DevOps-first system delivering 2,715 req/sec redirects (P50 32ms, max 169ms) at 99.93% uptime. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and k6 load testing under 100 concurrent users. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
+      "Built a complete DevOps-first system delivering 1,752 req/sec (P95 68ms) at 100 concurrent users, 0 real failed requests, measured with Apache Bench on POST /api/shorten. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and load testing with Apache Bench and k6. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
     stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
     github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
     caseStudy: "/projects/url-shortener",
@@ -78,17 +90,17 @@ const featured: Project[] = [
   },
 ];
 
-const moreWork = [
+const moreWork: { name: string; stack: string[]; github?: string; note?: string }[] = [
   { name: "ferrum", stack: ["Rust", "tokio", "axum", "reqwest", "DashMap"], github: "https://github.com/ahmed-145/ferrum-ai-gateway", note: "IN DEV" },
   { name: "Nazir", stack: ["Python", "Claude Code", "Gemini CLI", "systemd", "FastAPI"], github: "https://github.com/ahmed-145/Nazir" },
   { name: "Kasane", stack: ["Next.js 14", "TypeScript", "Groq", "Framer Motion"], github: "https://github.com/ahmed-145/kasane" },
   { name: "DecodedSound", stack: ["Next.js 15", "TypeScript", "Groq", "Whisper", "Prisma"], github: "https://github.com/ahmed-145/DecodedSound" },
-  { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], github: "https://github.com/ahmed-145/ofac-sdn-rag-search" },
-  { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], github: "https://github.com/ahmed-145/CreditRiskPrediction" },
+  { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], note: "PRIVATE" },
+  { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], note: "PRIVATE" },
   { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/essi-mcp" },
-  { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], github: "https://github.com/ahmed-145/secure-customer-pdf-portal" },
+  { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], note: "PRIVATE" },
   { name: "QariAI", stack: ["Swift", "iOS", "WhisperKit"], github: "https://github.com/AmEgy/QariAI" },
-  { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], github: "https://github.com/ahmed-145/Outlook-SFTP-Automation" },
+  { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], note: "PRIVATE" },
   { name: "BusHub", stack: ["React", "Tailwind", "Docker", "Nginx"], github: "https://github.com/ahmed-145/BusHub" },
   { name: "Sudoku Cracker", stack: ["C++", "Backtracking"], github: "https://github.com/ahmed-145/SodukuCracker" },
   { name: "Bottle Inspection", stack: ["Python", "OpenCV", "NumPy"], github: "https://github.com/ahmed-145/SoftDrinkBottleQualityInspection" },
@@ -143,6 +155,18 @@ function ProjectPane({ project }: { project: Project }) {
           <ExternalLink size={12} />
           GitHub <span className="arrow">→</span>
         </a>
+        {project.demo && (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#71717a] hover:text-[#6366f1]"
+            style={{ transition: "color 160ms var(--ease-out)" }}
+          >
+            <ExternalLink size={12} />
+            Live demo <span className="arrow">→</span>
+          </a>
+        )}
         {project.caseStudy && (
           <Link
             href={project.caseStudy}
@@ -243,40 +267,48 @@ export default function Projects() {
         <div>
           <p className="font-mono text-xs text-[#3f3f46] mb-5">{"// more work"}</p>
           <div className="border border-[#1a1a1a] rounded-lg overflow-x-auto bg-[#0d0d0d]">
-            {moreWork.map((p, i) => (
-              <a
-                key={p.name}
-                href={p.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group link-arrow flex flex-wrap items-center gap-3 px-5 py-3.5 min-w-0 ${
-                  i !== moreWork.length - 1 ? "border-b border-[#1a1a1a]" : ""
-                } hover:bg-[#111111]`}
-                style={{ transition: "background-color 160ms var(--ease-out)" }}
-              >
-                <span className="font-mono text-sm text-[#a1a1aa] group-hover:text-[#e4e4e7] min-w-[140px] flex items-center gap-2" style={{ transition: "color 160ms var(--ease-out)" }}>
-                  {p.name}
-                  {p.note && (
-                    <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border border-[#f59e0b]/40 text-[#f59e0b] bg-[#f59e0b]/5 tracking-widest uppercase">
-                      {p.note}
+            {moreWork.map((p, i) => {
+              const rowClass = `group link-arrow flex flex-wrap items-center gap-3 px-5 py-3.5 min-w-0 ${
+                i !== moreWork.length - 1 ? "border-b border-[#1a1a1a]" : ""
+              } hover:bg-[#111111]`;
+              const rowStyle = { transition: "background-color 160ms var(--ease-out)" };
+              const inner = (
+                <>
+                  <span className="font-mono text-sm text-[#a1a1aa] group-hover:text-[#e4e4e7] min-w-[140px] flex items-center gap-2" style={{ transition: "color 160ms var(--ease-out)" }}>
+                    {p.name}
+                    {p.note && (
+                      <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border border-[#f59e0b]/40 text-[#f59e0b] bg-[#f59e0b]/5 tracking-widest uppercase">
+                        {p.note}
+                      </span>
+                    )}
+                  </span>
+                  <div className="flex flex-wrap gap-2 flex-1">
+                    {p.stack.map((s) => (
+                      <span
+                        key={s}
+                        className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#52525b] bg-[#111111]"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                  {p.github && (
+                    <span className="font-mono text-xs text-[#52525b] group-hover:text-[#6366f1] flex items-center gap-1 ml-auto" style={{ transition: "color 160ms var(--ease-out)" }}>
+                      GitHub <ExternalLink size={10} className="arrow" />
                     </span>
                   )}
-                </span>
-                <div className="flex flex-wrap gap-2 flex-1">
-                  {p.stack.map((s) => (
-                    <span
-                      key={s}
-                      className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#52525b] bg-[#111111]"
-                    >
-                      {s}
-                    </span>
-                  ))}
+                </>
+              );
+              return p.github ? (
+                <a key={p.name} href={p.github} target="_blank" rel="noopener noreferrer" className={rowClass} style={rowStyle}>
+                  {inner}
+                </a>
+              ) : (
+                <div key={p.name} className={rowClass} style={rowStyle}>
+                  {inner}
                 </div>
-                <span className="font-mono text-xs text-[#52525b] group-hover:text-[#6366f1] flex items-center gap-1 ml-auto" style={{ transition: "color 160ms var(--ease-out)" }}>
-                  GitHub <ExternalLink size={10} className="arrow" />
-                </span>
-              </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
