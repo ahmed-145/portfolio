@@ -310,8 +310,8 @@ export default function Projects() {
           </div>
         </div>
 
-        <details>
-          <summary className="cursor-pointer font-mono text-xs text-[#8b8b95]">all other projects</summary>
+        <div>
+          <h3 className="font-mono text-xs text-[#8b8b95]">all other projects</h3>
           {groups.map(({ heading, projects }) => (
             <section key={heading} className="mt-5">
               <h3 className="font-mono text-xs uppercase text-[#8b8b95] mb-2">{heading}</h3>
@@ -341,7 +341,7 @@ export default function Projects() {
               </div>
             </section>
           ))}
-        </details>
+        </div>
       </div>
     </section>
   );

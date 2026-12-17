@@ -17,13 +17,6 @@ const pipeline = [
   { label: "Attestation", icon: "🔏" },
 ];
 
-const features = [
-  { title: "58.8% recall on RealVuln 2026, self-evaluated", body: "58.8% recall across the 22 RealVuln 2026 apps and 53.0% on 16 held-out repos, at $0 in model fees. The Confirmed tier holds 96.4% precision on a 30-repo adversarial corpus.", accent: "#6366f1" },
-  { title: "Deterministic — no hallucinations", body: "No LLM in the detection path, so every scan returns the exact same finding set (bit-identical, CI-enforced). LLM scanners miss 23–52% of their own findings on the next run.", accent: "#6366f1" },
-  { title: "Exploit verification — proof, not guesses", body: "Each high-severity finding is detonated in an ephemeral Docker sandbox before it's surfaced: SQLi shows leaked rows, command injection shows blind exec. Only verified findings auto-block.", accent: "#6366f1" },
-  { title: "Post-quantum attestation", body: "Every scan is signed with ECDSA-P256 and a post-quantum CRYSTALS-Dilithium3 (FIPS-204) signature — both verifiable offline, so tampering with the findings invalidates the bundle.", accent: "#6366f1" },
-];
-
 export default function FeaturedProject() {
   const { ref, inView } = useInView();
   const cardRef = useSpotlight<HTMLDivElement>();
@@ -56,26 +49,12 @@ export default function FeaturedProject() {
             </span>
           </div>
 
-          {/* Description */}
-          <p className="text-[#a1a1aa] text-base leading-relaxed max-w-3xl mb-3">
-            A fully deterministic security scanner — no LLM in the detection path. Self-evaluated on the
-            public RealVuln 2026 benchmark (not officially submitted or listed): 58.8% recall across 22 apps,
-            53.0% on 16 held-out repos, at $0 and with the same auditable answer every run. It proves the findings it surfaces are real by firing a live exploit
-            in a Docker sandbox, then signs every scan with ECDSA-P256 + post-quantum Dilithium3. Built solo.
-          </p>
-
-          <p className="font-mono text-xs text-[#a1a1aa] leading-relaxed max-w-3xl mb-8">
-            Recall is measured two ways, both self-evaluated: 58.8% across the 22 RealVuln 2026 apps, and 8 of
-            20 on the pre-registered CVE battery (all 8 that static analysis can detect). Tests: 3,149 collected, 3,058 passing, with an 80% CI coverage floor.
-          </p>
-
           {/* Stats */}
           <div className="flex flex-wrap gap-4 mb-8">
             {[
               { value: "58.8%", label: "RealVuln recall · 22 apps" },
               { value: "53.0%", label: "recall · 16 held-out repos" },
               { value: "96.4%", label: "confirmed precision" },
-              { value: "$0", label: "cost per scan" },
               { value: "3,058", label: "tests passing · 3,149 collected" },
             ].map((stat) => (
               <div
@@ -87,6 +66,11 @@ export default function FeaturedProject() {
               </div>
             ))}
           </div>
+
+          <p className="text-[#a1a1aa] text-base leading-relaxed max-w-3xl mb-8">
+            ACR-QA is a deterministic security scanner that verifies high-severity findings in a sandbox and signs each scan.
+            In self-evaluation at $0 in model fees, recall reached 58.8% across 22 RealVuln apps and 53.0% on 16 held-out repos, with 96.4% Confirmed-tier precision on a separate 30-repo corpus.
+          </p>
 
           {/* Pipeline diagram */}
           <div className="mb-8">
@@ -109,16 +93,6 @@ export default function FeaturedProject() {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* Feature grid */}
-          <div className="grid sm:grid-cols-2 gap-4 mb-8">
-            {features.map((f) => (
-              <div key={f.title} className="bg-[#0d0d0d] border border-[#1a1a1a] rounded-lg p-4">
-                <h4 className="font-mono text-sm font-bold text-[#f4f4f5] mb-1.5">{f.title}</h4>
-                <p className="font-mono text-xs text-[#a1a1aa] leading-relaxed">{f.body}</p>
-              </div>
-            ))}
           </div>
 
           {/* Stack */}

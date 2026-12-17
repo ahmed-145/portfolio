@@ -1,16 +1,17 @@
 "use client";
+import { revealSection } from "./sectionNavigation";
 import { useEffect, useState } from "react";
 
 const sections = [
   { id: "hero", label: "Top" },
-  { id: "about", label: "About" },
-  { id: "featured", label: "Featured" },
   { id: "open-source", label: "Open Source" },
+  { id: "featured", label: "Featured" },
   { id: "projects", label: "Projects" },
   { id: "recognition", label: "Recognition" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "currently", label: "Currently" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -18,10 +19,16 @@ export default function SectionNav() {
   const [active, setActive] = useState("hero");
 
   useEffect(() => {
+    const revealHash = () => {
+      const id = window.location.hash.slice(1);
+      const section = document.getElementById(id);
+      if (section?.closest("details")) revealSection(id)?.scrollIntoView();
+    };
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
     const els = sections
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => !!el);
-    if (els.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +41,10 @@ export default function SectionNav() {
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
     );
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", revealHash);
+    };
   }, []);
 
   return (
@@ -43,6 +53,7 @@ export default function SectionNav() {
         <a
           key={s.id}
           href={`#${s.id}`}
+          onClick={() => revealSection(s.id)}
           data-active={active === s.id}
           aria-label={`Jump to ${s.label}`}
           title={s.label}

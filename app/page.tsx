@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import MetricsBar from "@/components/MetricsBar";
 import About from "@/components/About";
 import FeaturedProject from "@/components/FeaturedProject";
-import OpenSource from "@/components/OpenSource";
+import OpenSource, { OpenContributions } from "@/components/OpenSource";
 import Projects from "@/components/Projects";
 import Recognition from "@/components/Recognition";
 import Experience from "@/components/Experience";
@@ -24,15 +24,21 @@ export default function Home() {
       <KeyboardNav />
       <ConsoleSignature />
       <Hero />
-      <MetricsBar />
-      <About />
-      <FeaturedProject />
       <OpenSource />
-      <Projects />
-      <Recognition />
-      <Experience />
-      <Skills />
-      <Currently />
+      <MetricsBar />
+      <FeaturedProject />
+      <details id="more-work">
+        <summary className="max-w-[1100px] mx-auto px-6 py-5 cursor-pointer font-mono text-sm text-[#a1a1aa]">
+          More work and background
+        </summary>
+        <Projects />
+        <OpenContributions />
+        <Recognition />
+        <Experience />
+        <Skills />
+        <Currently />
+        <About />
+      </details>
       <Contact />
     </main>
   );

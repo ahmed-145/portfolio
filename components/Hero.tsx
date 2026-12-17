@@ -31,7 +31,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={setSectionRef}
-      className="hero-spotlight relative min-h-[100svh] flex items-center justify-center overflow-hidden grid-pattern"
+      className="hero-spotlight relative py-12 md:py-16 flex items-center justify-center overflow-hidden grid-pattern"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a] pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-[#0a0a0a] pointer-events-none" />
@@ -74,8 +74,7 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 text-[#a1a1aa] text-base md:text-lg mx-auto leading-relaxed text-center">
-          <span className="block">Backend &amp; DevOps Engineer &nbsp;·&nbsp; BSc CS · KSIU &nbsp;·&nbsp; Cairo, Egypt</span>
-          <span className="block mt-1">Graduated Jun 2026 &nbsp;—&nbsp; available now for the right opportunity</span>
+          Backend and DevOps. 27 pull requests, 3 merged into other people&apos;s projects.
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -127,10 +126,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#8b8b95]">
-        <span className="font-mono text-xs">scroll</span>
-        <div className="w-px h-8 bg-gradient-to-b from-[#3f3f46] to-transparent" />
-      </div>
     </section>
   );
 }

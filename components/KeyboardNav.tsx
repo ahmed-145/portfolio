@@ -1,10 +1,11 @@
 "use client";
+import { revealSection } from "./sectionNavigation";
 import { useEffect } from "react";
 
 // Vim-style section navigation. Backend/DevOps audience speaks this language.
 const sections = [
-  "hero", "about", "featured", "open-source", "projects",
-  "recognition", "experience", "skills", "currently", "contact",
+  "hero", "open-source", "featured", "projects",
+  "recognition", "experience", "skills", "currently", "about", "contact",
 ];
 
 export default function KeyboardNav() {
@@ -22,7 +23,7 @@ export default function KeyboardNav() {
         // Find the section currently most in view
         for (let i = sections.length - 1; i >= 0; i--) {
           const el = document.getElementById(sections[i]);
-          if (!el) continue;
+          if (!el || el.closest("details:not([open])")) continue;
           const rect = el.getBoundingClientRect();
           if (rect.top <= window.innerHeight * 0.4) return i;
         }
@@ -31,7 +32,7 @@ export default function KeyboardNav() {
 
       const jumpTo = (i: number) => {
         const id = sections[Math.max(0, Math.min(sections.length - 1, i))];
-        const el = document.getElementById(id);
+        const el = revealSection(id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       };
 

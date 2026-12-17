@@ -26,19 +26,36 @@ export default function OpenSource() {
         <h2 id="open-source-title" className="section-heading font-mono text-2xl md:text-3xl font-bold">
           <span className="text-[#818cf8]">#</span> open source
         </h2>
+        <ul className="mt-6 grid grid-cols-3 rounded-lg border border-[#1a1a1a] bg-[#111111] divide-x divide-[#27272a]">
+          {merged.map(({ repo, number, date, summary }) => (
+            <li key={repo}>
+              <a href={`https://github.com/${repo}/pull/${number}`} className="group block px-2 py-3 sm:px-4">
+                <div className="flex flex-col items-baseline sm:flex-row sm:flex-wrap sm:justify-between gap-x-4 gap-y-1 font-mono">
+                  <span className="text-sm [overflow-wrap:anywhere] font-semibold group-hover:text-[#818cf8]">{repo} <span className="text-[#818cf8]">#{number}</span></span>
+                  <span className="text-xs text-[#a1a1aa]">Merged <time dateTime={date}>{dateFormat.format(new Date(date))}</time></span>
+                </div>
+                <p className="hidden sm:block mt-2 text-sm text-[#a1a1aa] leading-relaxed">{summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function OpenContributions() {
+  return (
+    <section aria-label="Open source contributions" className="py-10 md:py-14 px-6">
+      <div className="max-w-[1100px] mx-auto">
         <p className="font-mono text-lg sm:text-xl mt-6 mb-6">
           <strong>27</strong> pull requests, <strong className="text-[#818cf8]">16</strong> merged
         </p>
-        <ul className="rounded-lg border border-[#1a1a1a] bg-[#111111] divide-y divide-[#27272a]">
-          {merged.map(({ repo, number, date, summary }) => (
-            <li key={repo}>
-              <a href={`https://github.com/${repo}/pull/${number}`} className="group block px-4 py-4 sm:px-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono">
-                  <span className="text-sm font-semibold group-hover:text-[#818cf8]">{repo} <span className="text-[#818cf8]">#{number}</span></span>
-                  <span className="text-xs text-[#a1a1aa]">Merged <time dateTime={date}>{dateFormat.format(new Date(date))}</time></span>
-                </div>
-                <p className="mt-2 text-sm text-[#a1a1aa] leading-relaxed">{summary}</p>
-              </a>
+        <ul aria-label="Merged contributions" className="sm:hidden divide-y divide-[#27272a]">
+          {merged.map(({ repo, number, summary }) => (
+            <li key={repo} className="py-2.5">
+              <a href={`https://github.com/${repo}/pull/${number}`} className="font-mono text-sm text-[#818cf8]">{repo} #{number}</a>
+              <p className="mt-1 text-sm text-[#a1a1aa]">{summary}</p>
             </li>
           ))}
         </ul>

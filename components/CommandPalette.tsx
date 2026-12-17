@@ -1,4 +1,5 @@
 "use client";
+import { revealSection } from "./sectionNavigation";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Search, Hash, Folder, Mail, ExternalLink, Download, ArrowRight, Terminal } from "lucide-react";
 
@@ -13,14 +14,14 @@ interface Command {
 
 const NAV_SECTIONS = [
   { id: "hero", label: "Home", subtitle: "Back to top" },
-  { id: "about", label: "About", subtitle: "Who I am" },
-  { id: "featured", label: "Featured Project", subtitle: "ACR-QA — graduation project" },
   { id: "open-source", label: "Open Source", subtitle: "Pull requests" },
+  { id: "featured", label: "Featured Project", subtitle: "ACR-QA — graduation project" },
   { id: "projects", label: "Projects", subtitle: "All projects" },
   { id: "recognition", label: "Recognition", subtitle: "Achievements & awards" },
   { id: "experience", label: "Experience", subtitle: "Work history" },
   { id: "skills", label: "Skills", subtitle: "Tech stack" },
   { id: "currently", label: "Currently", subtitle: "What I'm up to now" },
+  { id: "about", label: "About", subtitle: "Who I am" },
   { id: "contact", label: "Contact", subtitle: "Let's talk" },
 ];
 
@@ -38,7 +39,7 @@ const PROJECTS = [
 ];
 
 function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  revealSection(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export default function CommandPalette() {
