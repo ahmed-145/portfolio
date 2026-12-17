@@ -75,7 +75,7 @@ export async function GET(req: NextRequest) {
           <div
             style={{
               fontSize: "15px",
-              color: "#71717a",
+              color: "#a1a1aa",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
               marginBottom: "28px",
@@ -101,12 +101,12 @@ export async function GET(req: NextRequest) {
               gap: "14px",
             }}
           >
-            <span style={{ color: "#6366f1" }}>#</span>
+            <span style={{ color: "#818cf8" }}>#</span>
             <span>{title}</span>
           </div>
 
           {/* Subtitle */}
-          <div style={{ fontSize: "22px", color: "#6366f1", marginBottom: "44px" }}>
+          <div style={{ fontSize: "22px", color: "#818cf8", marginBottom: "44px" }}>
             {subtitle}
           </div>
 
@@ -120,7 +120,7 @@ export async function GET(req: NextRequest) {
                   border: "1px solid rgba(99,102,241,0.35)",
                   borderRadius: "6px",
                   fontSize: "13px",
-                  color: "#6366f1",
+                  color: "#818cf8",
                   backgroundColor: "rgba(99,102,241,0.05)",
                 }}
               >
@@ -137,7 +137,7 @@ export async function GET(req: NextRequest) {
             bottom: "46px",
             right: "80px",
             fontSize: "13px",
-            color: "#3f3f46",
+            color: "#8b8b95",
             letterSpacing: "0.05em",
           }}
         >

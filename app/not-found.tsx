@@ -71,7 +71,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col sm:flex-row gap-3 items-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#6366f1] text-white font-mono text-sm rounded-lg hover:bg-[#5254cc]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4f46e5] text-white font-mono text-sm rounded-lg hover:bg-[#5254cc]"
             style={{ transition: "background-color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
           >
             ← go home

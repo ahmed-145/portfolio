@@ -17,7 +17,8 @@
 
 html {
   /* scroll-behavior: smooth; — Lenis handles smooth scroll; CSS override would double-smooth */
-  scrollbar-color: #27272a #0a0a0a;
+  color-scheme: dark;
+  scrollbar-color: #71717a #0a0a0a;
   scrollbar-width: thin;
 }
 
@@ -253,7 +254,7 @@ body::before {
   z-index: 0;
   transition: opacity 400ms var(--ease-out);
 }
-.hero-spotlight > * { position: relative; z-index: 1; }
+.hero-spotlight > * { z-index: 1; }
 
 /* Section heading — terminal "#" with a quiet underline that grows on view */
 .section-heading {
@@ -362,7 +363,7 @@ body::before {
   animation: tabContentIn 380ms var(--ease-out);
 }
 
-/* Mobile rail — becomes a horizontal scroller above the pane */
+/* Mobile project tabs wrap above the pane. */
 .tab-rail-mobile {
   display: none;
 }
@@ -371,12 +372,10 @@ body::before {
   .tab-rail-mobile {
     display: flex;
     gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex-wrap: wrap;
     padding-bottom: 4px;
     margin-bottom: 16px;
   }
-  .tab-rail-mobile::-webkit-scrollbar { display: none; }
   .tab-chip {
     flex-shrink: 0;
     font-family: var(--font-geist-mono), ui-monospace, monospace;
@@ -495,11 +494,11 @@ body::before {
   background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #71717a;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #a1a1aa;
 }
 
 /* ─── Command Palette ─────────────────────────────────────── */

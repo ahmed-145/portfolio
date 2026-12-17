@@ -1,9 +1,9 @@
-type Stat = { value: number; suffix?: string; label: string };
+type Stat = { value: number; suffix?: string; label: string; detail?: string };
 
 const stats: Stat[] = [
   { value: 21, label: "projects built" },
-  { value: 3058, label: "tests passing · 3,149 collected" },
-  { value: 1752, suffix: " req/s", label: "throughput, 100 concurrent users" },
+  { value: 3058, label: "tests passing", detail: "3,149 collected" },
+  { value: 1752, suffix: " req/s", label: "throughput", detail: "100 concurrent users" },
   { value: 265, label: "LeetCode solved" },
 ];
 
@@ -17,15 +17,16 @@ export default function MetricsBar() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center text-center md:px-8 first:md:pl-0 last:md:pr-0"
+              className="flex flex-col items-center text-center md:px-2 first:md:pl-0 last:md:pr-0"
             >
-              <span className="font-mono text-2xl sm:text-3xl font-bold text-[#818cf8] leading-none tabular-nums flex items-baseline flex-wrap justify-center gap-0.5">
+              <span className="font-mono text-2xl sm:text-3xl font-bold text-[#818cf8] leading-none tabular-nums whitespace-nowrap">
                 {stat.value.toLocaleString("en-US")}
-                {stat.suffix && <span className="text-xl sm:text-2xl">{stat.suffix}</span>}
+                {stat.suffix && <span className="align-baseline text-xl sm:text-2xl">{stat.suffix}</span>}
               </span>
               <span className="font-mono text-xs text-[#8b8b95] mt-1.5 uppercase tracking-wider">
                 {stat.label}
               </span>
+              {stat.detail && <span className="font-mono text-xs text-[#8b8b95]">{stat.detail}</span>}
             </div>
           ))}
         </div>

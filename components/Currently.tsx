@@ -45,7 +45,7 @@ export default function Currently() {
           <span className="text-[#f4f4f5]">currently</span>
         </h2>
 
-        <div className={`stagger grid sm:grid-cols-3 gap-4 ${inView ? "in-view" : ""}`}>
+        <div className={`stagger grid sm:grid-cols-2 lg:grid-cols-4 gap-4 ${inView ? "in-view" : ""}`}>
           {cards.map((card, i) => (
             <CurrentlyCard key={card.text} card={card} index={i} />
           ))}

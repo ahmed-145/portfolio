@@ -158,7 +158,7 @@ function ProjectPane({ project }: { project: Project }) {
     // key on parent (via React key) re-mounts on switch — triggers tabContentIn animation
     <div
       ref={spotRef}
-      className="tab-pane-content card-hover relative bg-[#111111] border border-[#1a1a1a] border-l-[3px] border-l-[#6366f1] rounded-lg p-6 md:p-8 h-full flex flex-col gap-4"
+      className="tab-pane-content card-hover relative bg-[#111111] border border-[#1a1a1a] border-l-[3px] border-l-[#6366f1] rounded-lg p-6 md:p-8 flex flex-col gap-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
@@ -261,7 +261,7 @@ export default function Projects() {
           </div>
 
           {/* Desktop: 2-col grid with rail + pane */}
-          <div className="grid md:grid-cols-[260px_1fr] gap-6">
+          <div className="grid items-start md:grid-cols-[260px_minmax(0,1fr)] gap-6">
             <div className="tab-rail-desktop flex flex-col gap-1" role="tablist" aria-label="Projects">
               {featured.map((p, i) => (
                 <button
@@ -274,7 +274,8 @@ export default function Projects() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span
-                      className={`font-mono text-sm leading-tight ${
+                      title={p.name}
+                      className={`min-w-0 truncate font-mono text-sm leading-tight ${
                         i === activeIndex ? "text-[#f4f4f5] font-bold" : "text-[#a1a1aa]"
                       } group-hover:text-[#f4f4f5]`}
                       style={{ transition: "color 200ms var(--ease-out)" }}
@@ -316,7 +317,7 @@ export default function Projects() {
               <h3 className="font-mono text-xs uppercase text-[#8b8b95] mb-2">{heading}</h3>
               <div className="border border-[#1a1a1a] rounded-lg bg-[#0d0d0d]">
                 {projects.map((p) => (
-                  <div key={p.name} className="group flex flex-wrap items-center gap-3 px-5 py-3.5 border-b last:border-b-0 border-[#1a1a1a] hover:bg-[#111111]">
+                  <div key={p.name} className="group flex flex-col items-start sm:flex-row sm:items-center gap-3 px-5 py-3.5 border-b last:border-b-0 border-[#1a1a1a] hover:bg-[#111111]">
                     <span className="font-mono text-sm text-[#a1a1aa] min-w-[140px] flex items-center gap-2">
                       {p.caseStudy ? <Link href={p.caseStudy} className="hover:underline">{p.name}</Link> : p.name}
                       {p.note && (
@@ -325,13 +326,13 @@ export default function Projects() {
                         </span>
                       )}
                     </span>
-                    <div className="flex flex-wrap gap-2 flex-1">
+                    <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-1">
                       {p.stack.map((s) => (
-                        <span key={s} className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#8b8b95] bg-[#111111]">{s}</span>
+                        <span key={s} className="font-mono text-[10px] uppercase tracking-wider whitespace-nowrap px-1.5 py-0.5 rounded border border-[#27272a] text-[#8b8b95] bg-[#111111]">{s}</span>
                       ))}
                     </div>
                     {p.github && (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={p.name + " on GitHub"} className="font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] flex items-center gap-1 ml-auto">
+                      <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={p.name + " on GitHub"} className="font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] flex items-center gap-1 sm:ml-auto">
                         GitHub <ExternalLink size={10} />
                       </a>
                     )}

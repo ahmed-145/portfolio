@@ -61,7 +61,7 @@ export default function CommandPalette() {
       label: s.label,
       subtitle: s.subtitle,
       group: "Navigation",
-      icon: <Hash size={14} style={{ color: "#6366f1" }} />,
+      icon: <Hash size={14} style={{ color: "#818cf8" }} />,
       action: () => {
         scrollToSection(s.id);
         close();
@@ -72,7 +72,7 @@ export default function CommandPalette() {
       label: p.label,
       subtitle: p.subtitle,
       group: "Projects",
-      icon: <Folder size={14} style={{ color: "#71717a" }} />,
+      icon: <Folder size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         window.open(p.github, "_blank");
         close();
@@ -83,7 +83,7 @@ export default function CommandPalette() {
       label: "Copy Email",
       subtitle: "ahmedabbass871@gmail.com",
       group: "Actions",
-      icon: <Mail size={14} style={{ color: "#71717a" }} />,
+      icon: <Mail size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         navigator.clipboard.writeText("ahmedabbass871@gmail.com").catch(() => {});
         close();
@@ -94,7 +94,7 @@ export default function CommandPalette() {
       label: "Open GitHub",
       subtitle: "github.com/ahmed-145",
       group: "Actions",
-      icon: <ExternalLink size={14} style={{ color: "#71717a" }} />,
+      icon: <ExternalLink size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         window.open("https://github.com/ahmed-145", "_blank");
         close();
@@ -105,7 +105,7 @@ export default function CommandPalette() {
       label: "Open LinkedIn",
       subtitle: "linkedin.com/in/ahmed-mahmoud-abbas",
       group: "Actions",
-      icon: <ExternalLink size={14} style={{ color: "#71717a" }} />,
+      icon: <ExternalLink size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         window.open("https://www.linkedin.com/in/ahmed-mahmoud-abbas/", "_blank");
         close();
@@ -116,7 +116,7 @@ export default function CommandPalette() {
       label: "Download Resume",
       subtitle: "Ahmed_Mahmoud_Abbas_CV.pdf",
       group: "Actions",
-      icon: <Download size={14} style={{ color: "#71717a" }} />,
+      icon: <Download size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         const a = document.createElement("a");
         a.href = "/Ahmed_Mahmoud_Abbas_CV.pdf";
@@ -130,7 +130,7 @@ export default function CommandPalette() {
       label: "What I'm Doing Now",
       subtitle: "/now — Sivers-style",
       group: "Pages",
-      icon: <Terminal size={14} style={{ color: "#71717a" }} />,
+      icon: <Terminal size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         window.location.href = "/now";
       },
@@ -140,7 +140,7 @@ export default function CommandPalette() {
       label: "Writing",
       subtitle: "/blog — technical posts in progress",
       group: "Pages",
-      icon: <Terminal size={14} style={{ color: "#71717a" }} />,
+      icon: <Terminal size={14} style={{ color: "#a1a1aa" }} />,
       action: () => {
         window.location.href = "/blog";
       },
@@ -214,18 +214,18 @@ export default function CommandPalette() {
   return (
     <div
       className="cmd-overlay fixed inset-0 z-[200] flex items-start justify-center"
-      style={{ paddingTop: "15vh" }}
+      style={{ paddingTop: "min(15dvh, 8rem)", paddingBottom: "1rem" }}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
     >
       <div
-        className="cmd-panel w-full bg-[#111111] border border-[#2a2a2a] rounded-xl shadow-2xl overflow-hidden"
+        className="cmd-panel flex max-h-full flex-col w-full bg-[#111111] border border-[#2a2a2a] rounded-xl shadow-2xl overflow-hidden"
         style={{ maxWidth: "560px", margin: "0 16px" }}
         onKeyDown={onKeyDown}
       >
         {/* Search input */}
-        <div className="flex items-center gap-3 px-4 border-b border-[#1a1a1a]" style={{ paddingTop: "14px", paddingBottom: "14px" }}>
+        <div className="flex shrink-0 items-center gap-3 px-4 border-b border-[#1a1a1a]" style={{ paddingTop: "14px", paddingBottom: "14px" }}>
           <Search size={15} className="text-[#8b8b95] shrink-0" />
           <input
             ref={inputRef}
@@ -240,7 +240,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Results list */}
-        <div ref={listRef} className="overflow-y-auto" style={{ maxHeight: "360px", paddingTop: "8px", paddingBottom: "8px" }}>
+        <div ref={listRef} data-lenis-prevent className="min-h-0 max-h-[65dvh] overflow-y-auto overscroll-contain py-2">
           {Object.entries(groups).map(([group, cmds]) => (
             <div key={group}>
               <div
@@ -277,7 +277,7 @@ export default function CommandPalette() {
                     <ArrowRight
                       size={12}
                       className="shrink-0 cmd-arrow"
-                      style={{ color: "#3f3f46" }}
+                      style={{ color: "#8b8b95" }}
                     />
                   </button>
                 );
@@ -296,7 +296,7 @@ export default function CommandPalette() {
 
         {/* Footer hints */}
         <div
-          className="flex items-center gap-5 border-t border-[#1a1a1a]"
+          className="flex shrink-0 items-center gap-5 border-t border-[#1a1a1a]"
           style={{ padding: "10px 16px" }}
         >
           {[

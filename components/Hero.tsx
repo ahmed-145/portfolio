@@ -112,7 +112,7 @@ export default function Hero() {
             <span className="sm:hidden">LinkedIn</span>
             <span className="arrow">→</span>
           </a>
-          <span className="hidden sm:inline text-[#2a2a2a] font-mono text-xs">·</span>
+          <span className="hidden sm:inline text-[#8b8b95] font-mono text-xs">·</span>
           <button
             onClick={() => {
               const e = new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true });

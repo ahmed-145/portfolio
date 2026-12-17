@@ -43,7 +43,7 @@ function RecognitionCard({ item, index }: { item: RecognitionItem; index: number
   return (
     <div
       ref={spotRef}
-      className="bg-[#111111] border border-[#1a1a1a] border-l-[3px] border-l-[#6366f1] rounded-lg p-5 card-hover flex items-start gap-4"
+      className="bg-[#111111] border border-[#1a1a1a] border-l-[3px] border-l-[#6366f1] rounded-lg p-5 sm:last:col-span-2 lg:col-span-2 lg:[&:nth-child(n+4)]:col-span-3 card-hover flex items-start gap-4"
       style={{ ["--stagger-index" as string]: index }}
     >
       <span className="text-xl shrink-0 mt-0.5" role="img" aria-hidden="true">
@@ -81,7 +81,7 @@ export default function Recognition() {
           <span className="text-[#f4f4f5]">recognition</span>
         </h2>
 
-        <div className={`stagger grid sm:grid-cols-2 gap-4 ${inView ? "in-view" : ""}`}>
+        <div className={`stagger grid sm:grid-cols-2 lg:grid-cols-6 gap-4 ${inView ? "in-view" : ""}`}>
           {items.map((item, i) => (
             <RecognitionCard key={item.title} item={item} index={i} />
           ))}

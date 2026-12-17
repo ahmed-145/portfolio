@@ -16,7 +16,7 @@ export default function KeyboardNav() {
         return;
       }
       // Don't intercept with modifiers
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
 
       const currentIndex = (() => {
         // Find the section currently most in view
