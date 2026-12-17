@@ -58,7 +58,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview:
       "ACR-QA is a fully deterministic security scanner I built solo for my graduation project. On the public RealVuln 2026 benchmark it reaches 58.8% recall across 22 apps and 53.0% on 16 held-out repos. These figures are self-evaluated. ACR-QA is not on the benchmark's published leaderboard. No LLM sits in the detection path: it finds bugs by analyzing code, not by guessing about it.",
     problem:
-      "Traditional SAST tools drown developers in false positives — 30–70% noise — so teams stop reading them. The 2026 wave bolts LLMs on instead, but they hallucinate vulnerabilities, miss real ones differently on every run, and cost $50+ per scan. A 'clean' LLM scan tells you nothing if tomorrow's run finds different bugs — you can't gate a merge on a model that changes its mind.",
+      "False positives cost developers time when they investigate scanner alerts. The ACR-QA evaluation report gives a 30–40% false-positive rate for SonarQube on Python. The 2026 wave bolts LLMs on instead, but they hallucinate vulnerabilities, miss real ones differently on every run, and cost $50+ per scan. A 'clean' LLM scan tells you nothing if tomorrow's run finds different bugs — you can't gate a merge on a model that changes its mind.",
     solution:
       "A purely deterministic engine: AST analysis, intra/inter-procedural taint tracking, and curated rules — no LLM, so it gives bit-identical results every run (CI-enforced). It then PROVES the findings it surfaces are real by firing a live exploit in an ephemeral Docker sandbox, and cryptographically signs every scan with ECDSA-P256 and a post-quantum CRYSTALS-Dilithium3 (FIPS-204) signature. A confidence-tier system surfaces a deterministic ≥2-engine-agreement 'Confirmed' tier at 96.4% precision on a 30-repo adversarial corpus.",
     architecture: [
@@ -329,7 +329,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     problem:
       "Most \"DevOps\" demos show a deployed app with a Dockerfile. That's not DevOps engineering — that's Docker. The real challenge is building a system that you can monitor in production, scale automatically under load, recover from failure in 15 minutes, and deploy confidently through a multi-stage CI/CD pipeline.",
     solution:
-      "A URL shortener is intentionally simple — the complexity lives in the infrastructure. K8s with HPA, liveness/readiness probes, and PodDisruptionBudgets. Terraform IaC for EC2, S3, and IAM. GitHub Actions CI/CD with 5 stages. Prometheus + 3 Grafana dashboards with 19 panels. Multi-channel alerting. Disaster recovery scripts with tested RTO/RPO.",
+      "A URL shortener is intentionally simple — the complexity lives in the infrastructure. K8s with HPA, liveness/readiness probes, and PodDisruptionBudgets. Terraform IaC for EC2, S3, and IAM. GitHub Actions CI/CD with 5 stages. Prometheus + 3 Grafana dashboards with 19 panels. Multi-channel alerting. Backup and restore scripts for database recovery.",
     architecture: [
       {
         label: "Application",
@@ -369,8 +369,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         body: "Application metrics (request rate, error rate, latency percentiles), infrastructure metrics (CPU, memory, disk, network per pod), and a business metrics dashboard (total URLs shortened, click-through rate, geographic distribution). All with custom Prometheus recording rules for expensive queries.",
       },
       {
-        title: "Validated disaster recovery",
-        body: "Backup scripts were tested, not just written. 15-minute RTO (recovery time objective) and 1-hour RPO (recovery point objective) were verified by actually running failure scenarios: terminated pods, deleted deployments, corrupt database state.",
+        title: "Recovery and resilience tests",
+        body: "The tests cover data persistence after a container restart, recovery after a full shutdown, and restoring a backup after database corruption. They also cover alerts under high load and retry and timeout settings for network issues.",
       },
     ],
     results: [
@@ -546,6 +546,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <section className="mb-10">
           <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">the problem</h2>
           <p className="text-[#a1a1aa] leading-relaxed">{study.problem}</p>
+          {params.slug === "acr-qa" && (
+            <a className="text-sm text-[#818cf8] underline" href="https://github.com/ahmed-145/ACR-QA/blob/c4d9bb576f32d8a845a080f9af68a4fa3b04bbe3/docs/evaluation/EVALUATION.md#0-evaluation-methodology--two-layer-design">
+              ACR-QA evaluation report
+            </a>
+          )}
         </section>
 
         {/* Solution */}
