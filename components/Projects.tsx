@@ -85,7 +85,7 @@ const moreWork = [
   { name: "DecodedSound", stack: ["Next.js 15", "TypeScript", "Groq", "Whisper", "Prisma"], github: "https://github.com/ahmed-145/DecodedSound" },
   { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], github: "https://github.com/ahmed-145/ofac-sdn-rag-search" },
   { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], github: "https://github.com/ahmed-145/CreditRiskPrediction" },
-  { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/Essi" },
+  { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/essi-mcp" },
   { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], github: "https://github.com/ahmed-145/secure-customer-pdf-portal" },
   { name: "QariAI", stack: ["Swift", "iOS", "WhisperKit"], github: "https://github.com/AmEgy/QariAI" },
   { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], github: "https://github.com/ahmed-145/Outlook-SFTP-Automation" },
