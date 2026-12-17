@@ -24,7 +24,7 @@ const NAV_SECTIONS = [
 ];
 
 const PROJECTS = [
-  { id: "acr-qa", label: "ACR-QA", subtitle: "Deterministic security scanner · #1 on RealVuln 2026, beats GPT-5.5 at $0", href: "/projects/acr-qa", github: "https://github.com/ahmed-145/ACR-QA" },
+  { id: "acr-qa", label: "ACR-QA", subtitle: "Deterministic security scanner · 58.8% RealVuln recall · $0 per scan", href: "/projects/acr-qa", github: "https://github.com/ahmed-145/ACR-QA" },
   { id: "ferrum", label: "ferrum", subtitle: "Pure Rust AI gateway · <500µs overhead (design target) · tokio + axum · IN DEV", href: "https://github.com/ahmed-145/ferrum-ai-gateway", github: "https://github.com/ahmed-145/ferrum-ai-gateway" },
   { id: "kim", label: "Kim", subtitle: "Cross-platform AI agent · Rust, Tauri, Python, MCP", href: "/projects/kim", github: "https://github.com/AdamMagued/kim" },
   { id: "cinegraph", label: "CineGraph", subtitle: "Semantic film discovery canvas · React, Qdrant, FastAPI", href: "/projects/cinegraph", github: "https://github.com/ahmed-145/CineGraph" },
@@ -113,13 +113,13 @@ export default function CommandPalette() {
     {
       id: "action-resume",
       label: "Download Resume",
-      subtitle: "Ahmed_Mahmoud_Abbas_Resume.pdf",
+      subtitle: "Ahmed_Mahmoud_Abbas_CV.pdf",
       group: "Actions",
       icon: <Download size={14} style={{ color: "#71717a" }} />,
       action: () => {
         const a = document.createElement("a");
-        a.href = "/Ahmed_Mahmoud_Abbas_Local.pdf";
-        a.download = "Ahmed_Mahmoud_Abbas_Resume.pdf";
+        a.href = "/Ahmed_Mahmoud_Abbas_CV.pdf";
+        a.download = "Ahmed_Mahmoud_Abbas_CV.pdf";
         a.click();
         close();
       },
@@ -225,15 +225,15 @@ export default function CommandPalette() {
       >
         {/* Search input */}
         <div className="flex items-center gap-3 px-4 border-b border-[#1a1a1a]" style={{ paddingTop: "14px", paddingBottom: "14px" }}>
-          <Search size={15} className="text-[#52525b] shrink-0" />
+          <Search size={15} className="text-[#8b8b95] shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search sections, projects, actions..."
-            className="flex-1 bg-transparent font-mono text-sm text-[#f4f4f5] placeholder:text-[#3f3f46] outline-none"
+            className="flex-1 bg-transparent font-mono text-sm text-[#f4f4f5] placeholder:text-[#8b8b95] outline-none"
           />
-          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#2a2a2a] text-[#52525b] shrink-0">
+          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#2a2a2a] text-[#8b8b95] shrink-0">
             esc
           </kbd>
         </div>
@@ -243,7 +243,7 @@ export default function CommandPalette() {
           {Object.entries(groups).map(([group, cmds]) => (
             <div key={group}>
               <div
-                className="font-mono uppercase tracking-widest text-[#3f3f46]"
+                className="font-mono uppercase tracking-widest text-[#8b8b95]"
                 style={{ fontSize: "10px", padding: "6px 16px" }}
               >
                 {group}
@@ -266,7 +266,7 @@ export default function CommandPalette() {
                       <span className="font-mono text-sm text-[#e4e4e7] block">{cmd.label}</span>
                       {cmd.subtitle && (
                         <span
-                          className="font-mono text-[#52525b] block truncate"
+                          className="font-mono text-[#8b8b95] block truncate"
                           style={{ fontSize: "11px" }}
                         >
                           {cmd.subtitle}
@@ -285,7 +285,7 @@ export default function CommandPalette() {
           ))}
           {filtered.length === 0 && (
             <div
-              className="font-mono text-sm text-[#3f3f46] text-center"
+              className="font-mono text-sm text-[#8b8b95] text-center"
               style={{ padding: "32px 16px" }}
             >
               No results for &ldquo;{query}&rdquo;
@@ -303,9 +303,9 @@ export default function CommandPalette() {
             { keys: "↵", hint: "open" },
             { keys: "⌘K", hint: "toggle" },
           ].map(({ keys, hint }) => (
-            <span key={hint} className="font-mono text-[#3f3f46] flex items-center gap-1.5" style={{ fontSize: "10px" }}>
+            <span key={hint} className="font-mono text-[#8b8b95] flex items-center gap-1.5" style={{ fontSize: "10px" }}>
               <kbd
-                className="rounded border border-[#2a2a2a] text-[#52525b]"
+                className="rounded border border-[#2a2a2a] text-[#8b8b95]"
                 style={{ padding: "2px 5px", fontSize: "10px" }}
               >
                 {keys}

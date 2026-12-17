@@ -18,7 +18,7 @@ const UPCOMING = [
     status: "drafting",
   },
   {
-    title: "No AI, No Hallucinations: How a Deterministic Scanner Out-Recalled GPT-5.5 at $0",
+    title: "No AI, No Hallucinations: How a Deterministic Scanner Measures RealVuln Recall at $0",
     tags: ["Security", "Static Analysis", "Determinism"],
     status: "planning",
   },
@@ -36,17 +36,17 @@ const UPCOMING = [
 
 const STATUS_STYLES: Record<string, string> = {
   drafting: "border-[#f59e0b]/40 text-[#f59e0b] bg-[#f59e0b]/5",
-  planning: "border-[#27272a] text-[#52525b] bg-transparent",
+  planning: "border-[#27272a] text-[#8b8b95] bg-transparent",
 };
 
 export default function BlogPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-16 px-6">
+    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-10 md:py-14 px-6">
       <div className="max-w-[720px] mx-auto">
         {/* Back */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#52525b] hover:text-[#6366f1] mb-12 group"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] mb-12 group"
           style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
         >
           <span
@@ -59,9 +59,9 @@ export default function BlogPage() {
         </Link>
 
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8">
           <h1 className="font-mono text-3xl md:text-4xl font-bold text-[#f4f4f5] mb-3">
-            <span className="text-[#6366f1]">#</span> writing
+            <span className="text-[#818cf8]">#</span> writing
           </h1>
           <p className="text-[#a1a1aa] text-base leading-relaxed">
             Technical writing on systems, DevOps, and the things I learn while building.
@@ -80,18 +80,18 @@ export default function BlogPage() {
               <span className="text-[#4ade80]">$</span>{" "}
               <span className="text-[#f4f4f5]">ls posts/</span>
             </div>
-            <div className="pl-4 text-[#71717a]">ls: posts/: directory is empty</div>
+            <div className="pl-4 text-[#a1a1aa]">ls: posts/: directory is empty</div>
             <div className="mt-3">
               <span className="text-[#4ade80]">$</span>{" "}
               <span className="text-[#f4f4f5]">git stash list</span>
             </div>
-            <div className="pl-4 text-[#6366f1]">stash@{"{0}"}: drafts in progress...</div>
+            <div className="pl-4 text-[#818cf8]">stash@{"{0}"}: drafts in progress...</div>
           </div>
         </div>
 
         {/* Upcoming posts */}
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-5">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-5">
             {"// in the pipeline"}
           </p>
           <div className="space-y-0 border border-[#1a1a1a] rounded-lg overflow-hidden">
@@ -112,7 +112,7 @@ export default function BlogPage() {
                       {post.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#52525b]"
+                          className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#8b8b95]"
                         >
                           {tag}
                         </span>
@@ -127,11 +127,11 @@ export default function BlogPage() {
 
         {/* Subscribe nudge */}
         <div className="mt-12 pt-8 border-t border-[#1a1a1a]">
-          <p className="font-mono text-xs text-[#3f3f46]">
+          <p className="font-mono text-xs text-[#8b8b95]">
             Want to know when posts go live?{" "}
             <a
               href="mailto:ahmedabbass871@gmail.com?subject=Notify me when you publish"
-              className="text-[#6366f1] hover:underline"
+              className="text-[#818cf8] hover:underline"
             >
               Email me
             </a>{" "}

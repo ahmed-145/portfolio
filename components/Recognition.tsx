@@ -13,7 +13,7 @@ const items: RecognitionItem[] = [
   {
     emoji: "🏆",
     title: "ICPC ECPC 2024 — Honorable Mention",
-    meta: "Placed 2nd among KSIU teams · Led a 3-member team · July 2024",
+    meta: "Placed 2nd among KSIU teams · Member of a 3-person team · July 2024",
   },
   {
     emoji: "🇪🇬",
@@ -53,11 +53,11 @@ function RecognitionCard({ item, index }: { item: RecognitionItem; index: number
         <p className="font-mono text-sm font-semibold text-[#f4f4f5] leading-snug">
           {item.title}
         </p>
-        <p className="font-mono text-xs text-[#71717a] mt-1 leading-relaxed">
+        <p className="font-mono text-xs text-[#a1a1aa] mt-1 leading-relaxed">
           {item.meta}
         </p>
         {item.note && (
-          <span className="inline-block mt-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-[#6366f1]/30 text-[#6366f1] bg-[#6366f1]/5">
+          <span className="inline-block mt-2 font-mono text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-[#6366f1]/30 text-[#818cf8] bg-[#6366f1]/5">
             {item.note}
           </span>
         )}
@@ -76,8 +76,8 @@ export default function Recognition() {
       className="py-12 px-6"
     >
       <div className={`max-w-[1100px] mx-auto reveal ${inView ? "in-view" : ""}`}>
-        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-10 section-heading">
-          <span className="text-[#6366f1]">#</span>{" "}
+        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-8 section-heading">
+          <span className="text-[#818cf8]">#</span>{" "}
           <span className="text-[#f4f4f5]">recognition</span>
         </h2>
 

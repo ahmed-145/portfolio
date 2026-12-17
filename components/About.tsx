@@ -11,7 +11,7 @@ const COMMANDS: Record<string, string[]> = {
     "nbk egypt intern · depi graduate · icpc competitor",
   ],
   "ls projects/": [
-    "acr-qa/         → deterministic security scanner · beats gpt-5.5 at $0",
+    "acr-qa/         → deterministic security scanner · 58.8% realvuln recall · $0",
     "ferrum/         → pure rust ai gateway · <500µs overhead (design target) · in dev",
     "kim/            → cross-platform ai agent (rust + python)",
     "cinegraph/      → semantic film discovery canvas",
@@ -19,7 +19,7 @@ const COMMANDS: Record<string, string[]> = {
     "decodesound/    → ai sdk music translator · groq + whisper",
     "minutemark/     → ai exam grading, validated vs humans",
     "kasane/         → japanese color palette tool · ai text-to-palette",
-    "url-shortener/  → devops capstone, 1752 req/sec",
+    "url-shortener/  → devops capstone, 1,752 req/sec",
     "redis/          → built from scratch in rust",
   ],
   "cat skills.txt": [
@@ -38,7 +38,7 @@ const COMMANDS: Record<string, string[]> = {
     "a1b2c3d (head) built redis from scratch in rust",
     "b2c3d4e shipped ferrum — pure rust ai gateway (in dev)",
     "f4e5d6c shipped kim — ai agent with full os control",
-    "7g8h9i0 acr-qa: #1 vs traditional sast on realvuln (58.8%) · edges gpt-5.5 mean · 3,142 tests",
+    "7g8h9i0 acr-qa: realvuln 58.8% recall (22 apps) · 53.0% held-out · 3,149 tests collected",
     "j1k2l3m delivered 4 prototypes to nbk egypt r&d",
     "n4o5p6q icpc selected · ecpc 2024 honorable mention",
     "r7s8t9u graduated bsc cs · ksiu · june 2026",
@@ -136,8 +136,8 @@ export default function About() {
   return (
     <section id="about" ref={ref as React.RefObject<HTMLElement>} className="pt-16 pb-8 px-6">
       <div className={`max-w-[1100px] mx-auto reveal ${inView ? "in-view" : ""}`}>
-        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-12 section-heading">
-          <span className="text-[#6366f1]">#</span>{" "}
+        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-8 section-heading">
+          <span className="text-[#818cf8]">#</span>{" "}
           <span className="text-[#f4f4f5]">about</span>
         </h2>
 
@@ -147,13 +147,13 @@ export default function About() {
             <p>
               Recent Computer Science graduate (June 2026) with hands-on experience from
               internships and projects across banking, compliance, and infrastructure.
-              Built a deterministic security scanner from scratch that out-recalls
-              GPT-5.5 at $0, shipped four prototypes to{" "}
-              <span className="text-[#6366f1] font-medium">NBK Egypt&apos;s</span> internal teams,
+              Built a deterministic security scanner from scratch that reaches 58.8% recall
+              on the RealVuln 2026 set at $0, shipped four prototypes to{" "}
+              <span className="text-[#818cf8] font-medium">NBK Egypt&apos;s</span> internal teams,
               and delivered a full observability stack handling{" "}
               <span className="text-[#f4f4f5]">1,752 req/sec</span> at 100 concurrent users under
               Egypt&apos;s nationally sponsored{" "}
-              <span className="text-[#6366f1] font-medium">DEPI program</span>.
+              <span className="text-[#818cf8] font-medium">DEPI program</span>.
             </p>
             <p>
               Selected for ICPC, Honorable Mention at ECPC 2024. Available now on 14 days&apos;
@@ -166,10 +166,10 @@ export default function About() {
 
             {/* Engineering manifesto */}
             <div className="pt-5 border-t border-[#1a1a1a]">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-[#3f3f46] mb-3">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-[#8b8b95] mb-3">
                 {"// philosophy"}
               </p>
-              <blockquote className="text-sm text-[#71717a] leading-relaxed border-l-2 border-[#6366f1]/30 pl-4 italic">
+              <blockquote className="text-sm text-[#a1a1aa] leading-relaxed border-l-2 border-[#6366f1]/30 pl-4 italic">
                 Ship working systems over impressive architectures. Observability before
                 optimization. If it can&apos;t be tested in CI, it shouldn&apos;t exist in prod. Delete
                 code aggressively. The simplest thing that works is often the most elegant —
@@ -190,7 +190,7 @@ export default function About() {
                 <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
                 <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
                 <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-                <span className="font-mono text-[10px] text-[#3f3f46] ml-2 truncate">
+                <span className="font-mono text-[10px] text-[#8b8b95] ml-2 truncate">
                   ahmed@portfolio ~ %
                 </span>
               </div>
@@ -212,7 +212,7 @@ export default function About() {
                         <span className="text-[#f4f4f5]">{line.text}</span>
                       </div>
                     ) : (
-                      <div key={i} className="pl-4 text-[#71717a] break-words">
+                      <div key={i} className="pl-4 text-[#a1a1aa] break-words">
                         {line.text}
                       </div>
                     )
@@ -234,20 +234,20 @@ export default function About() {
                         aria-label="Terminal input"
                       />
                       {inputVal === "" && (
-                        <span className="cursor-blink text-[#6366f1] shrink-0">|</span>
+                        <span className="cursor-blink text-[#818cf8] shrink-0">|</span>
                       )}
                     </div>
                   )}
                   {!inputEnabled && (
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-[#4ade80] shrink-0">$</span>
-                      <span className="cursor-blink text-[#6366f1]">|</span>
+                      <span className="cursor-blink text-[#818cf8]">|</span>
                     </div>
                   )}
                 </div>
               </div>
             </div>
-            <p className="font-mono text-[10px] text-[#3f3f46] text-center">
+            <p className="font-mono text-[10px] text-[#8b8b95] text-center">
               interactive — type a command ↑
             </p>
           </div>

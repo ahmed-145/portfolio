@@ -46,20 +46,21 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     name: "ACR-QA",
     badge: "GRADUATION PROJECT",
     badgeColor: "green",
-    oneliner: "Deterministic security scanner — no LLM, no hallucinations — that out-recalls GPT-5.5 at $0",
+    oneliner: "Deterministic security scanner — no LLM, no hallucinations — 58.8% RealVuln recall at $0",
     github: "https://github.com/ahmed-145/ACR-QA",
     stack: ["Python", "FastAPI", "AST + Taint Engine", "Semgrep", "Docker", "PostgreSQL", "Redis", "ECDSA + Dilithium3", "GitHub Actions"],
     stats: [
-      { value: "58.8%", label: "RealVuln recall (#1)" },
+      { value: "58.8%", label: "RealVuln recall · 22 apps" },
+      { value: "53.0%", label: "recall · 16 held-out" },
       { value: "$0", label: "cost per scan" },
-      { value: "3,147", label: "tests" },
+      { value: "3,058", label: "tests passing" },
     ],
     overview:
-      "ACR-QA is a fully deterministic security scanner I built solo for my graduation project. On the RealVuln 2026 benchmark it out-recalls every frontier-LLM security agent — including GPT-5.5 — at zero cost and with the same auditable answer every single run. No LLM sits in the detection path: it finds bugs by analyzing code, not by guessing about it.",
+      "ACR-QA is a fully deterministic security scanner I built solo for my graduation project. On the public RealVuln 2026 benchmark it reaches 58.8% recall across 22 apps and 53.0% on 16 held-out repos. These figures are self-evaluated. ACR-QA is not on the benchmark's published leaderboard. No LLM sits in the detection path: it finds bugs by analyzing code, not by guessing about it.",
     problem:
       "Traditional SAST tools drown developers in false positives — 30–70% noise — so teams stop reading them. The 2026 wave bolts LLMs on instead, but they hallucinate vulnerabilities, miss real ones differently on every run, and cost $50+ per scan. A 'clean' LLM scan tells you nothing if tomorrow's run finds different bugs — you can't gate a merge on a model that changes its mind.",
     solution:
-      "A purely deterministic engine: AST analysis, intra/inter-procedural taint tracking, and curated rules — no LLM, so it gives bit-identical results every run (CI-enforced). It then PROVES the findings it surfaces are real by firing a live exploit in an ephemeral Docker sandbox, and cryptographically signs every scan with ECDSA-P256 and a post-quantum CRYSTALS-Dilithium3 (FIPS-204) signature. A confidence-tier system surfaces a deterministic ≥2-engine-agreement 'Confirmed' tier at 80% precision.",
+      "A purely deterministic engine: AST analysis, intra/inter-procedural taint tracking, and curated rules — no LLM, so it gives bit-identical results every run (CI-enforced). It then PROVES the findings it surfaces are real by firing a live exploit in an ephemeral Docker sandbox, and cryptographically signs every scan with ECDSA-P256 and a post-quantum CRYSTALS-Dilithium3 (FIPS-204) signature. A confidence-tier system surfaces a deterministic ≥2-engine-agreement 'Confirmed' tier at 96.4% precision on a 30-repo adversarial corpus.",
     architecture: [
       {
         label: "Entry",
@@ -90,8 +91,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     highlights: [
       {
-        title: "#1 on RealVuln — beats GPT-5.5 at $0",
-        body: "On the RealVuln 2026 benchmark (22 real vulnerable apps), ACR-QA's deterministic engine reaches 58.8% recall — edging out GPT-5.5 (58.2%), and beating Claude Opus 4.8, Gemini 3.1, and every traditional scanner (~3.3× Semgrep) — at $0 versus the LLM agents' $54–62 per scan.",
+        title: "58.8% recall at $0",
+        body: "Across 22 RealVuln apps the deterministic engine reaches 58.8% recall, holding 53.0% on 16 held-out repos at $0 in model fees.",
       },
       {
         title: "Deterministic — no hallucinations",
@@ -107,11 +108,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     results: [
-      "#1 on recall among all external scanners on RealVuln 2026 — 58.8%, edging out GPT-5.5 (58.2%) at $0",
-      "53% recall on 16 never-seen held-out repos — ~2.9× Semgrep — proving it generalizes, not memorizes",
+      "58.8% recall on the 22 RealVuln 2026 apps, self-evaluated, at $0 in model fees",
+      "53.0% recall on 16 held-out repos",
       "100% reproducible: bit-identical findings every run, enforced by a determinism test in CI",
-      "Deterministic 'Confirmed' tier (≥2-engine agreement) reaches 80% precision with zero LLM",
-      "3,147 tests at 88% CORE coverage; exploit-verified findings with ECDSA + post-quantum Dilithium3 attestation",
+      "Deterministic 'Confirmed' tier (≥2-engine agreement) reaches 96.4% precision on a 30-repo adversarial corpus with zero LLM",
+      "3,149 tests collected (3,058 passing) with an 80% CI coverage floor; exploit-verified findings with ECDSA + post-quantum Dilithium3 attestation",
     ],
   },
 
@@ -321,8 +322,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
     stats: [
       { value: "1,752", label: "req/sec" },
-      { value: "68ms", label: "P95 latency" },
-      { value: "99.93%", label: "request success" },
+      { value: "68 ms", label: "P95 latency" },
     ],
     overview:
       "The capstone project for Egypt's nationally sponsored DEPI DevOps program. The goal: demonstrate production-grade engineering across the full stack — not just that the application works, but that it operates reliably at scale with full observability.",
@@ -374,9 +374,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     results: [
-      "1,752 req/sec at 100 concurrent users, 0 real failed requests, Apache Bench on POST /api/shorten",
-      "99.93% request success over a 10-minute sustained run",
-      "P95 68ms at 100 users, 13ms at 10 users; up from 4.8s P95 before the cache and write batching",
+      "1,752 req/sec at 100 concurrent users, P95 68 ms, measured locally with Apache Bench on POST /api/shorten",
       "Terraform IaC provisions the full environment from scratch in under 10 minutes",
       "Multi-channel alerting: Slack, Email, Discord on threshold breach",
       "Zero critical vulnerabilities in security audit",
@@ -466,12 +464,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   if (!study) notFound();
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-16 px-6">
+    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-10 md:py-14 px-6">
       <div className="max-w-[800px] mx-auto">
         {/* Back link */}
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#52525b] hover:text-[#6366f1] mb-12 group"
+          className="inline-flex items-center gap-2 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] mb-12 group"
           style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
         >
           <span
@@ -484,7 +482,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </Link>
 
         {/* Header */}
-        <div className="mb-12">
+        <div className="mb-8">
           <div className="flex flex-wrap items-start gap-3 mb-4">
             <h1 className="font-mono text-3xl md:text-4xl font-bold text-[#f4f4f5]">
               {study.name}
@@ -497,12 +495,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               </span>
             )}
           </div>
-          <p className="font-mono text-[#6366f1] text-sm md:text-base mb-6">{study.oneliner}</p>
+          <p className="font-mono text-[#818cf8] text-sm md:text-base mb-6">{study.oneliner}</p>
           <div className="flex flex-wrap gap-2 mb-6">
             {study.stack.map((s) => (
               <span
                 key={s}
-                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-[#6366f1]/30 text-[#6366f1] bg-[#6366f1]/5"
+                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-[#6366f1]/30 text-[#818cf8] bg-[#6366f1]/5"
               >
                 {s}
               </span>
@@ -512,7 +510,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             href={study.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm text-[#71717a] hover:text-[#6366f1]"
+            className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#818cf8]"
             style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
           >
             <ExternalLink size={14} />
@@ -528,8 +526,8 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                 key={stat.label}
                 className="flex-1 min-w-[120px] bg-[#111111] border border-[#1a1a1a] rounded-lg p-4 text-center"
               >
-                <div className="font-mono text-2xl font-bold text-[#6366f1]">{stat.value}</div>
-                <div className="font-mono text-xs text-[#71717a] mt-1 uppercase tracking-wider">{stat.label}</div>
+                <div className="font-mono text-2xl font-bold text-[#818cf8]">{stat.value}</div>
+                <div className="font-mono text-xs text-[#a1a1aa] mt-1 uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -540,29 +538,29 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
         {/* Overview */}
         <section className="mb-10">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-4">overview</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">overview</h2>
           <p className="text-[#a1a1aa] leading-relaxed">{study.overview}</p>
         </section>
 
         {/* Problem */}
         <section className="mb-10">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-4">the problem</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">the problem</h2>
           <p className="text-[#a1a1aa] leading-relaxed">{study.problem}</p>
         </section>
 
         {/* Solution */}
         <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-4">the solution</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">the solution</h2>
           <p className="text-[#a1a1aa] leading-relaxed">{study.solution}</p>
         </section>
 
         {/* Architecture */}
         <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-6">architecture</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-6">architecture</h2>
           <div className="bg-[#0d0d0d] border border-[#1a1a1a] rounded-lg p-6 space-y-4">
             {study.architecture.map((layer, li) => (
               <div key={li}>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[#52525b] mb-2">
+                <div className="font-mono text-[10px] uppercase tracking-widest text-[#8b8b95] mb-2">
                   {layer.label}
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -578,7 +576,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                       <div className={node.accent ? "text-[#f4f4f5]" : "text-[#a1a1aa]"}>{node.name}</div>
                       {node.sub && (
                         <div
-                          className={`text-[10px] mt-0.5 ${node.accent ? "text-[#6366f1]" : "text-[#52525b]"}`}
+                          className={`text-[10px] mt-0.5 ${node.accent ? "text-[#818cf8]" : "text-[#8b8b95]"}`}
                         >
                           {node.sub}
                         </div>
@@ -587,7 +585,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
                   ))}
                 </div>
                 {li < study.architecture.length - 1 && (
-                  <div className="text-[#3f3f46] font-mono text-xs mt-3 pl-2">↓</div>
+                  <div className="text-[#8b8b95] font-mono text-xs mt-3 pl-2">↓</div>
                 )}
               </div>
             ))}
@@ -596,7 +594,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
         {/* Technical Highlights */}
         <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-6">technical highlights</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-6">technical highlights</h2>
           <div className="space-y-6">
             {study.highlights.map((h, i) => (
               <div key={i} className="border-l-2 border-[#6366f1]/40 pl-5">
@@ -609,11 +607,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
         {/* Results */}
         <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#3f3f46] mb-4">results</h2>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">results</h2>
           <ul className="space-y-2.5">
             {study.results.map((r, i) => (
               <li key={i} className="flex gap-3 text-sm text-[#a1a1aa] leading-relaxed">
-                <span className="text-[#6366f1] mt-0.5 shrink-0">→</span>
+                <span className="text-[#818cf8] mt-0.5 shrink-0">→</span>
                 <span>{r}</span>
               </li>
             ))}
@@ -624,7 +622,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         <div className="pt-8 border-t border-[#1a1a1a] flex flex-wrap gap-4 items-center justify-between">
           <Link
             href="/#projects"
-            className="font-mono text-sm text-[#52525b] hover:text-[#6366f1]"
+            className="font-mono text-sm text-[#8b8b95] hover:text-[#818cf8]"
             style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
           >
             ← all projects
@@ -633,7 +631,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             href={study.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm text-[#71717a] hover:text-[#6366f1]"
+            className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#818cf8]"
             style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
           >
             <ExternalLink size={14} />

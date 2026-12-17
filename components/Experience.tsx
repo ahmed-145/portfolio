@@ -32,7 +32,7 @@ const experience: ExperienceEntry[] = [
       "Automated CI/CD pipelines with Git, Jenkins, and Docker.",
       "Built reusable IaC modules with Terraform and Ansible to provision 5+ environments.",
       "Deployed and monitored containerized microservices on Kubernetes with Prometheus and Grafana.",
-      "Capstone: production URL shortener with 3 Grafana dashboards, K8s HPA, Terraform IaC, CI/CD, and load tested at 1,752 req/sec at 100 concurrent users with 0 real failed requests (Apache Bench, POST /api/shorten).",
+      "Capstone: production URL shortener with 3 Grafana dashboards, K8s HPA, Terraform IaC, CI/CD, and load tested at 1,752 req/sec at 100 concurrent users with P95 latency of 68 ms (Apache Bench, POST /api/shorten).",
     ],
   },
   {
@@ -68,19 +68,19 @@ function EntryCard({ entry, index }: { entry: ExperienceEntry; index: number }) 
       <div ref={spotRef} className="bg-[#111111] border border-[#1a1a1a] rounded-lg p-6 ml-2 card-hover">
         <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
           <h3 className="font-mono text-base font-bold text-[#f4f4f5]">{entry.company}</h3>
-          <span className="font-mono text-xs text-[#71717a] whitespace-nowrap">{entry.duration}</span>
+          <span className="font-mono text-xs text-[#a1a1aa] whitespace-nowrap">{entry.duration}</span>
         </div>
-        <p className="font-mono text-sm text-[#6366f1] mb-0.5">{entry.role}</p>
-        <p className="font-mono text-xs text-[#52525b] mb-4">
+        <p className="font-mono text-sm text-[#818cf8] mb-0.5">{entry.role}</p>
+        <p className="font-mono text-xs text-[#8b8b95] mb-4">
           {entry.location}
           {entry.note && (
-            <span className="text-[#71717a] italic"> · ({entry.note})</span>
+            <span className="text-[#a1a1aa] italic"> · ({entry.note})</span>
           )}
         </p>
         <ul className="space-y-2">
           {entry.bullets.map((b, j) => (
             <li key={j} className="flex gap-3 text-sm text-[#a1a1aa] leading-relaxed">
-              <span className="text-[#6366f1] mt-0.5 shrink-0">→</span>
+              <span className="text-[#818cf8] mt-0.5 shrink-0">→</span>
               <span>{b}</span>
             </li>
           ))}
@@ -97,11 +97,11 @@ export default function Experience() {
     <section
       id="experience"
       ref={ref as React.RefObject<HTMLElement>}
-      className="py-16 px-6"
+      className="py-10 md:py-14 px-6"
     >
       <div className={`max-w-[1100px] mx-auto reveal ${inView ? "in-view" : ""}`}>
-        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-12 section-heading">
-          <span className="text-[#6366f1]">#</span>{" "}
+        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-8 section-heading">
+          <span className="text-[#818cf8]">#</span>{" "}
           <span className="text-[#f4f4f5]">experience</span>
         </h2>
 

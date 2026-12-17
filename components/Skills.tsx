@@ -14,9 +14,9 @@ interface SkillGroup {
 }
 
 const TIER_STYLES: Record<Tier, string> = {
-  expert: "border-[#6366f1]/60 text-[#6366f1] bg-[#6366f1]/8 hover:border-[#6366f1] hover:bg-[#6366f1]/12",
-  proficient: "border-[#6366f1]/25 text-[#a1a1aa] bg-[#111111] hover:border-[#6366f1]/50 hover:text-[#6366f1]",
-  familiar: "border-[#27272a] text-[#52525b] bg-transparent hover:border-[#3f3f46] hover:text-[#71717a]",
+  expert: "border-[#6366f1]/60 text-[#818cf8] bg-[#6366f1]/8 hover:border-[#6366f1] hover:bg-[#6366f1]/12",
+  proficient: "border-[#6366f1]/25 text-[#a1a1aa] bg-[#111111] hover:border-[#6366f1]/50 hover:text-[#818cf8]",
+  familiar: "border-[#27272a] text-[#8b8b95] bg-transparent hover:border-[#3f3f46] hover:text-[#a1a1aa]",
 };
 
 const skillGroups: SkillGroup[] = [
@@ -110,11 +110,11 @@ export default function Skills() {
     <section
       id="skills"
       ref={ref as React.RefObject<HTMLElement>}
-      className="py-16 px-6"
+      className="py-10 md:py-14 px-6"
     >
       <div className={`max-w-[1100px] mx-auto reveal ${inView ? "in-view" : ""}`}>
         <h2 className="font-mono text-2xl md:text-3xl font-bold mb-4 section-heading">
-          <span className="text-[#6366f1]">#</span>{" "}
+          <span className="text-[#818cf8]">#</span>{" "}
           <span className="text-[#f4f4f5]">skills</span>
         </h2>
 
@@ -131,7 +131,7 @@ export default function Skills() {
                     : "bg-[#3f3f46]"
                 }`}
               />
-              <span className="font-mono text-[10px] text-[#52525b] uppercase tracking-widest">
+              <span className="font-mono text-[10px] text-[#8b8b95] uppercase tracking-widest">
                 {tier}
               </span>
             </div>
@@ -145,7 +145,7 @@ export default function Skills() {
               className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6"
               style={{ ["--stagger-index" as string]: i }}
             >
-              <span className="font-mono text-xs uppercase tracking-widest text-[#52525b] sm:min-w-[110px] pt-1.5">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] sm:min-w-[110px] pt-1.5">
                 {group.label}
               </span>
               <div className="flex flex-wrap gap-2">

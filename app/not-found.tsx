@@ -16,7 +16,7 @@ export default function NotFound() {
             <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
             <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
             <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-            <span className="font-mono text-[10px] text-[#3f3f46] ml-2">bash — 80×24</span>
+            <span className="font-mono text-[10px] text-[#8b8b95] ml-2">bash — 80×24</span>
           </div>
 
           <div className="p-6 font-mono text-sm space-y-3">
@@ -27,15 +27,15 @@ export default function NotFound() {
 
             <div className="text-[#ef4444] space-y-1">
               <div>bash: cd: No such file or directory</div>
-              <div className="text-[#71717a]">exit code: 1</div>
+              <div className="text-[#a1a1aa]">exit code: 1</div>
             </div>
 
-            <div className="pt-2 border-t border-[#1a1a1a] text-[#71717a] space-y-1">
+            <div className="pt-2 border-t border-[#1a1a1a] text-[#a1a1aa] space-y-1">
               <div>
                 <span className="text-[#4ade80]">$</span>{" "}
                 <span className="text-[#f4f4f5]">ls /available-routes/</span>
               </div>
-              <div className="pl-4 space-y-0.5 text-[#71717a]">
+              <div className="pl-4 space-y-0.5 text-[#a1a1aa]">
                 {[
                   { path: "hero/", note: "→ back to top" },
                   { path: "projects/", note: "→ featured work" },
@@ -44,9 +44,9 @@ export default function NotFound() {
                   { path: "now/", note: "→ what I&apos;m doing now" },
                 ].map(({ path, note }) => (
                   <div key={path} className="flex gap-4">
-                    <span className="text-[#6366f1] min-w-[120px]">{path}</span>
+                    <span className="text-[#818cf8] min-w-[120px]">{path}</span>
                     <span
-                      className="text-[#52525b]"
+                      className="text-[#8b8b95]"
                       dangerouslySetInnerHTML={{ __html: note }}
                     />
                   </div>
@@ -63,7 +63,7 @@ export default function NotFound() {
 
             <div className="flex items-center gap-2 pt-1">
               <span className="text-[#4ade80]">$</span>
-              <span className="cursor-blink text-[#6366f1]">|</span>
+              <span className="cursor-blink text-[#818cf8]">|</span>
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#3f3f46] text-[#a1a1aa] font-mono text-sm rounded-lg hover:border-[#6366f1] hover:text-[#6366f1]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#3f3f46] text-[#a1a1aa] font-mono text-sm rounded-lg hover:border-[#6366f1] hover:text-[#818cf8]"
             style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
           >
             contact me

@@ -5,7 +5,7 @@ import { useSpotlight } from "@/hooks/useSpotlight";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 
-type BadgeColor = "cyan" | "amber";
+type BadgeColor = "cyan" | "amber" | "green";
 
 interface Project {
   name: string;
@@ -22,6 +22,7 @@ interface Project {
 
 const BADGE_STYLES: Record<BadgeColor, string> = {
   cyan: "border-[#22d3ee] text-[#22d3ee] bg-[#22d3ee]/5",
+  green: "border-[#4ade80] text-[#4ade80] bg-[#4ade80]/5",
   amber: "border-[#f59e0b] text-[#f59e0b] bg-[#f59e0b]/5",
 };
 
@@ -32,79 +33,123 @@ const featured: Project[] = [
     badgeColor: "cyan",
     oneliner: "Kubernetes incident triage agent — ranks the likely cause and writes a report for whoever is on call.",
     description:
-      "Alertmanager sends alerts to a FastAPI service that collects read-only evidence from Prometheus, Loki and the Kubernetes API, ranks the likely causes, and writes a Markdown report with a proposed command and rollback for a human to review. Rules do the ranking and a small local model is optional. On the live benchmark it ranked the expected cause first in all 8 injected faults using zero model tokens, and the replay fixtures score 8 of 10 top-1. Runs as a kind cluster demo with Grafana dashboards, and three replay cases answer on the free Vercel deployment.",
+      "Alertmanager sends alerts to a FastAPI service that collects read-only evidence from Prometheus, Loki and the Kubernetes API, ranks the likely causes, and writes a Markdown report with a proposed command and rollback for a human to review. Rules do the ranking and a small local model is optional. Across ten replay fixtures it ranks the expected cause first in 8 of 10 and in the top three in 9 of 10, using zero model tokens. An earlier live kind run ranked all 8 of 8 injected faults first. Runs as a kind cluster demo with Grafana dashboards, and three replay cases answer on the free Vercel deployment.",
     stack: ["Python", "FastAPI", "LangGraph", "Kubernetes", "Prometheus", "Loki"],
     github: "https://github.com/ahmed-145/oncall-triage-agent",
     demo: "https://oncall-triage-agent.vercel.app",
   },
   {
-    name: "Kim",
-    badge: "CO-BUILT",
-    badgeColor: "cyan",
-    oneliner: "Cross-platform AI agent — full OS control, multi-LLM orchestration, and a Rust TUI CLI, all wired together.",
-    description:
-      "A desktop AI agent platform built with Tauri (Rust) + React frontend and a Python MCP orchestrator. Supports Claude, GPT-4o, Gemini, DeepSeek, and local Ollama — swappable via one config line. Gives the LLM full OS control: screen vision, mouse/keyboard, file system, shell, browser automation via Playwright. Ships with a FastAPI relay server for phone-to-PC task dispatch, an in-app browser bridge for API-free LLM access, and a full Rust TUI CLI (kim) built with Ratatui. Co-built with Adam Maged.",
-    stack: ["Rust", "Tauri", "React", "Python", "MCP", "FastAPI", "Playwright", "Ratatui", "Ollama"],
-    github: "https://github.com/AdamMagued/kim",
-    caseStudy: "/projects/kim",
+    name: "ACR-QA",
+    badge: "GRADUATION PROJECT",
+    badgeColor: "green",
+    oneliner: "Deterministic security scanner with signed findings.",
+    description: "AST analysis, taint tracking and curated rules produce the same findings on every run. Self-evaluated recall is 58.8% across the 22 RealVuln 2026 apps and 53.0% on 16 held-out repos. ACR-QA is not on the published leaderboard. The Confirmed tier reaches 96.4% precision on a 30-repo adversarial corpus.",
+    stack: ["Python", "FastAPI", "AST + Taint", "Semgrep", "Docker", "PostgreSQL", "Redis", "ECDSA + Dilithium3", "GitHub Actions"],
+    github: "https://github.com/ahmed-145/ACR-QA",
+    caseStudy: "/projects/acr-qa",
   },
   {
-    name: "URL Shortener + Full Observability Stack",
-    shortName: "URL Shortener",
-    badge: "DEPI CAPSTONE",
-    badgeColor: "amber",
-    oneliner: "Production-ready URL shortener with enterprise-grade monitoring, alerting, and infrastructure as code.",
-    description:
-      "Built a complete DevOps-first system delivering 1,752 req/sec (P95 68ms) at 100 concurrent users, 0 real failed requests, measured with Apache Bench on POST /api/shorten. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and load testing with Apache Bench and k6. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
-    stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
-    github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
-    caseStudy: "/projects/url-shortener",
+    name: "Nazir",
+    oneliner: "Linux-native agent platform built across 10 phases.",
+    description: "Gemini CLI handles bulk code generation while Claude handles planning and review. A systemd daemon watches the heartbeat and recovers stalled work.",
+    stack: ["Python", "Claude Code", "Gemini CLI", "systemd", "FastAPI"],
+    github: "https://github.com/ahmed-145/Nazir",
   },
   {
-    name: "CineGraph",
-    oneliner: "Obsidian-style film discovery canvas with multi-seed semantic intersection — find the exact crossover between any films you name.",
-    description:
-      "Drop films onto a blank canvas and watch semantically similar films bloom around them with physics-based layout. Add a second seed and the canvas shifts into intersection mode — computing the true semantic AND of both seeds using late-fusion vector intersection across multimodal embeddings. No lists, no star filters. A living graph you navigate with curiosity. Ships with AI explanations (Groq LLaMA), streaming availability via TMDB, constellation save/share, and Supabase auth.",
-    stack: ["React", "FastAPI", "Qdrant", "fastembed", "Groq", "Supabase", "Docker", "d3-force"],
-    github: "https://github.com/ahmed-145/CineGraph",
-    caseStudy: "/projects/cinegraph",
-  },
-  {
-    name: "MinuteMark",
-    oneliner: "AI-native exam grading platform — grades in under 3 seconds, validated against human expert benchmarks.",
-    description:
-      "Enterprise-grade grading platform with intelligent multi-model routing: Groq LLaMA 3.3 for English, Gemini 2.0 Flash for Arabic. Handles batch PDF uploads — auto-splits multi-student scans using LLM detection, grades asynchronously. Ships with semantic plagiarism detection via embedding similarity, OCR via Tesseract, JWT multi-tenancy, and LMS export. Validated against the ASAP-SAS Gold Standard dataset: 50% exact match vs human expert graders, MAE 0.50 on a 0–3 scale, <3s inference latency.",
-    stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "Groq", "Gemini", "Tesseract", "Docker", "JWT"],
-    github: "https://github.com/ahmed-145/MinuteMark",
-    caseStudy: "/projects/minutemark",
-  },
-  {
-    name: "Redis from Scratch",
-    shortName: "Redis from Scratch",
-    oneliner: "A fully functional in-memory key-value store built from the ground up in Rust.",
-    description:
-      "Implements Strings, Lists, Sets, Sorted Sets, and TTL expiry with a lightweight TCP server and command parser. Concurrency safety enforced via Arc, Mutex, and Rust's ownership model — no shortcuts, no libraries.",
-    stack: ["Rust", "TCP", "Multithreading", "Systems Programming"],
-    github: "https://github.com/ahmed-145/REDIS_RUST",
-    caseStudy: "/projects/redis-from-scratch",
+    name: "Essi",
+    oneliner: "Nubian language learning with morpheme-level spaced repetition.",
+    description: "Lessons pair native-speaker audio with Old Nubian, Arabic and Latin scripts. PostgreSQL tracks root and suffix mastery and builds review sessions from each learner’s answers.",
+    stack: ["React Native (Expo)", "TypeScript", "Supabase", "PostgreSQL"],
+    github: "https://github.com/ahmed-145/essi-mcp",
   },
 ];
 
-const moreWork: { name: string; stack: string[]; github?: string; note?: string }[] = [
-  { name: "ferrum", stack: ["Rust", "tokio", "axum", "reqwest", "DashMap"], github: "https://github.com/ahmed-145/ferrum-ai-gateway", note: "IN DEV" },
-  { name: "Nazir", stack: ["Python", "Claude Code", "Gemini CLI", "systemd", "FastAPI"], github: "https://github.com/ahmed-145/Nazir" },
-  { name: "Kasane", stack: ["Next.js 14", "TypeScript", "Groq", "Framer Motion"], github: "https://github.com/ahmed-145/kasane" },
-  { name: "DecodedSound", stack: ["Next.js 15", "TypeScript", "Groq", "Whisper", "Prisma"], github: "https://github.com/ahmed-145/DecodedSound" },
-  { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], note: "PRIVATE" },
-  { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], note: "PRIVATE" },
-  { name: "Essi", stack: ["Python", "FastAPI", "React Native", "PostgreSQL"], github: "https://github.com/ahmed-145/essi-mcp" },
-  { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], note: "PRIVATE" },
-  { name: "QariAI", stack: ["Swift", "iOS", "WhisperKit"], github: "https://github.com/AmEgy/QariAI" },
-  { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], note: "PRIVATE" },
-  { name: "BusHub", stack: ["React", "Tailwind", "Docker", "Nginx"], github: "https://github.com/ahmed-145/BusHub" },
-  { name: "Sudoku Cracker", stack: ["C++", "Backtracking"], github: "https://github.com/ahmed-145/SodukuCracker" },
-  { name: "Bottle Inspection", stack: ["Python", "OpenCV", "NumPy"], github: "https://github.com/ahmed-145/SoftDrinkBottleQualityInspection" },
-  { name: "Custom Shell", stack: ["C++", "Linux", "execvp"], github: "https://github.com/ahmed-145/Custom_Shell" },
+type ProjectRow = Pick<Project, "name" | "stack"> & Partial<Project> & { note?: string };
+
+const groups: { heading: string; projects: ProjectRow[] }[] = [
+  {
+    heading: "AI and agents",
+    projects: [
+      {
+        name: "Kim",
+        badge: "CO-BUILT",
+        badgeColor: "cyan",
+        oneliner: "Cross-platform AI agent — full OS control, multi-LLM orchestration, and a Rust TUI CLI, all wired together.",
+        description:
+          "A desktop AI agent platform built with Tauri (Rust) + React frontend and a Python MCP orchestrator. Supports Claude, GPT-4o, Gemini, DeepSeek, and local Ollama — swappable via one config line. Gives the LLM full OS control: screen vision, mouse/keyboard, file system, shell, browser automation via Playwright. Ships with a FastAPI relay server for phone-to-PC task dispatch, an in-app browser bridge for API-free LLM access, and a full Rust TUI CLI (kim) built with Ratatui. Co-built with Adam Maged.",
+        stack: ["Rust", "Tauri", "React", "Python", "MCP", "FastAPI", "Playwright", "Ratatui", "Ollama"],
+        github: "https://github.com/AdamMagued/kim",
+        caseStudy: "/projects/kim",
+      },
+      { name: "ferrum", stack: ["Rust", "tokio", "axum", "reqwest", "DashMap"], github: "https://github.com/ahmed-145/ferrum-ai-gateway", note: "IN DEV" },
+      {
+        name: "CineGraph",
+        oneliner: "Obsidian-style film discovery canvas with multi-seed semantic intersection — find the exact crossover between any films you name.",
+        description:
+          "Drop films onto a blank canvas and watch semantically similar films bloom around them with physics-based layout. Add a second seed and the canvas shifts into intersection mode — computing the true semantic AND of both seeds using late-fusion vector intersection across multimodal embeddings. No lists, no star filters. A living graph you navigate with curiosity. Ships with AI explanations (Groq LLaMA), streaming availability via TMDB, constellation save/share, and Supabase auth.",
+        stack: ["React", "FastAPI", "Qdrant", "fastembed", "Groq", "Supabase", "Docker", "d3-force"],
+        github: "https://github.com/ahmed-145/CineGraph",
+        caseStudy: "/projects/cinegraph",
+      },
+      {
+        name: "MinuteMark",
+        oneliner: "AI-native exam grading platform — grades in under 3 seconds, validated against human expert benchmarks.",
+        description:
+          "Enterprise-grade grading platform with intelligent multi-model routing: Groq LLaMA 3.3 for English, Gemini 2.0 Flash for Arabic. Handles batch PDF uploads — auto-splits multi-student scans using LLM detection, grades asynchronously. Ships with semantic plagiarism detection via embedding similarity, OCR via Tesseract, JWT multi-tenancy, and LMS export. Validated against the ASAP-SAS Gold Standard dataset: 50% exact match vs human expert graders, MAE 0.50 on a 0–3 scale, <3s inference latency.",
+        stack: ["Python", "FastAPI", "Next.js", "PostgreSQL", "Groq", "Gemini", "Tesseract", "Docker", "JWT"],
+        github: "https://github.com/ahmed-145/MinuteMark",
+        caseStudy: "/projects/minutemark",
+      },
+      { name: "DecodedSound", stack: ["Next.js 15", "TypeScript", "Groq", "Whisper", "Prisma"], github: "https://github.com/ahmed-145/DecodedSound" },
+      { name: "Kasane", stack: ["Next.js 14", "TypeScript", "Groq", "Framer Motion"], github: "https://github.com/ahmed-145/kasane" },
+      { name: "QariAI", stack: ["Swift", "iOS", "WhisperKit"], github: "https://github.com/AmEgy/QariAI" },
+    ],
+  },
+  {
+    heading: "DevOps and infrastructure",
+    projects: [
+      {
+        name: "URL Shortener + Full Observability Stack",
+        shortName: "URL Shortener",
+        badge: "DEPI CAPSTONE",
+        badgeColor: "amber",
+        oneliner: "Production-ready URL shortener with enterprise-grade monitoring, alerting, and infrastructure as code.",
+        description:
+          "Built a complete DevOps-first system delivering 1,752 req/sec (P95 68 ms) at 100 concurrent users, measured locally with Apache Bench on POST /api/shorten. Instrumented with custom Prometheus metrics across 3 Grafana dashboards (19 panels), K8s manifests with HPA, liveness/readiness probes, and PodDisruptionBudgets, Terraform IaC (EC2, S3, IAM modules), GitHub Actions CI/CD (5 stages: test → build → push → deploy → verify), and load testing with Apache Bench and k6. Disaster recovery with automated backup scripts (15-min RTO, 1-hour RPO). Multi-channel alerting (Slack, Email, Discord). Security audited — zero critical vulnerabilities.",
+        stack: ["Node.js", "Docker", "Kubernetes", "Prometheus", "Grafana", "Terraform", "GitHub Actions", "k6"],
+        github: "https://github.com/ahmed-145/containerized-url-shortener-monnitoring",
+        caseStudy: "/projects/url-shortener",
+      },
+      { name: "BusHub", stack: ["React", "Tailwind", "Docker", "Nginx"], github: "https://github.com/ahmed-145/BusHub" },
+    ],
+  },
+  {
+    heading: "Backend banking and security",
+    projects: [
+      { name: "OFAC Sanctions Screening", stack: ["Python", "FastAPI", "Ollama", "RAG"], note: "PRIVATE" },
+      { name: "Credit Risk Prediction", stack: ["Python", "scikit-learn", "SMOTE", "Streamlit"], note: "PRIVATE" },
+      { name: "Secure PDF Portal", stack: ["Java", "Spring Boot", "RSA/AES", "Tomcat"], note: "PRIVATE" },
+      { name: "Outlook → SFTP", stack: ["Java", "JACOB", "JSch", "SFTP"], note: "PRIVATE" },
+    ],
+  },
+  {
+    heading: "Systems and coursework",
+    projects: [
+      {
+        name: "Redis from Scratch",
+        shortName: "Redis from Scratch",
+        oneliner: "A fully functional in-memory key-value store built from the ground up in Rust.",
+        description:
+          "Implements Strings, Lists, Sets, Sorted Sets, and TTL expiry with a lightweight TCP server and command parser. Concurrency safety enforced via Arc, Mutex, and Rust's ownership model — no shortcuts, no libraries.",
+        stack: ["Rust", "TCP", "Multithreading", "Systems Programming"],
+        github: "https://github.com/ahmed-145/REDIS_RUST",
+        caseStudy: "/projects/redis-from-scratch",
+      },
+      { name: "Custom Shell", stack: ["C++", "Linux", "execvp"], github: "https://github.com/ahmed-145/Custom_Shell" },
+      { name: "Sudoku Cracker", stack: ["C++", "Backtracking"], github: "https://github.com/ahmed-145/SodukuCracker" },
+      { name: "Bottle Inspection", stack: ["Python", "OpenCV", "NumPy"], github: "https://github.com/ahmed-145/SoftDrinkBottleQualityInspection" },
+    ],
+  },
 ];
 
 function ProjectPane({ project }: { project: Project }) {
@@ -120,7 +165,7 @@ function ProjectPane({ project }: { project: Project }) {
           <h3 className="font-mono text-xl md:text-2xl font-bold text-[#f4f4f5] leading-tight">
             {project.name}
           </h3>
-          <p className="text-[#6366f1] font-mono text-xs md:text-sm mt-1.5">{project.oneliner}</p>
+          <p className="text-[#818cf8] font-mono text-xs md:text-sm mt-1.5">{project.oneliner}</p>
         </div>
         {project.badge && (
           <span
@@ -137,7 +182,7 @@ function ProjectPane({ project }: { project: Project }) {
         {project.stack.map((s) => (
           <span
             key={s}
-            className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-[#6366f1]/25 text-[#6366f1]/80 bg-[#6366f1]/5"
+            className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-[#6366f1]/25 text-[#818cf8] bg-[#6366f1]/5"
           >
             {s}
           </span>
@@ -149,7 +194,7 @@ function ProjectPane({ project }: { project: Project }) {
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#71717a] hover:text-[#6366f1]"
+          className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#a1a1aa] hover:text-[#818cf8]"
           style={{ transition: "color 160ms var(--ease-out)" }}
         >
           <ExternalLink size={12} />
@@ -160,7 +205,7 @@ function ProjectPane({ project }: { project: Project }) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#71717a] hover:text-[#6366f1]"
+            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#a1a1aa] hover:text-[#818cf8]"
             style={{ transition: "color 160ms var(--ease-out)" }}
           >
             <ExternalLink size={12} />
@@ -170,7 +215,7 @@ function ProjectPane({ project }: { project: Project }) {
         {project.caseStudy && (
           <Link
             href={project.caseStudy}
-            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#52525b] hover:text-[#6366f1]"
+            className="link-arrow inline-flex items-center gap-1.5 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8]"
             style={{ transition: "color 160ms var(--ease-out)" }}
           >
             Case study <span className="arrow">→</span>
@@ -190,11 +235,11 @@ export default function Projects() {
     <section
       id="projects"
       ref={ref as React.RefObject<HTMLElement>}
-      className="py-16 px-6"
+      className="py-10 md:py-14 px-6"
     >
       <div className={`max-w-[1100px] mx-auto reveal ${inView ? "in-view" : ""}`}>
-        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-12 section-heading">
-          <span className="text-[#6366f1]">#</span>{" "}
+        <h2 className="font-mono text-2xl md:text-3xl font-bold mb-8 section-heading">
+          <span className="text-[#818cf8]">#</span>{" "}
           <span className="text-[#f4f4f5]">projects</span>
         </h2>
 
@@ -246,7 +291,7 @@ export default function Projects() {
                   </div>
                   <p
                     className={`font-mono text-[10px] mt-1 uppercase tracking-wider ${
-                      i === activeIndex ? "text-[#6366f1]" : "text-[#52525b]"
+                      i === activeIndex ? "text-[#818cf8]" : "text-[#8b8b95]"
                     }`}
                     style={{ transition: "color 200ms var(--ease-out)" }}
                   >
@@ -264,53 +309,38 @@ export default function Projects() {
           </div>
         </div>
 
-        <div>
-          <p className="font-mono text-xs text-[#3f3f46] mb-5">{"// more work"}</p>
-          <div className="border border-[#1a1a1a] rounded-lg overflow-x-auto bg-[#0d0d0d]">
-            {moreWork.map((p, i) => {
-              const rowClass = `group link-arrow flex flex-wrap items-center gap-3 px-5 py-3.5 min-w-0 ${
-                i !== moreWork.length - 1 ? "border-b border-[#1a1a1a]" : ""
-              } hover:bg-[#111111]`;
-              const rowStyle = { transition: "background-color 160ms var(--ease-out)" };
-              const inner = (
-                <>
-                  <span className="font-mono text-sm text-[#a1a1aa] group-hover:text-[#e4e4e7] min-w-[140px] flex items-center gap-2" style={{ transition: "color 160ms var(--ease-out)" }}>
-                    {p.name}
-                    {p.note && (
-                      <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border border-[#f59e0b]/40 text-[#f59e0b] bg-[#f59e0b]/5 tracking-widest uppercase">
-                        {p.note}
-                      </span>
-                    )}
-                  </span>
-                  <div className="flex flex-wrap gap-2 flex-1">
-                    {p.stack.map((s) => (
-                      <span
-                        key={s}
-                        className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#52525b] bg-[#111111]"
-                      >
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                  {p.github && (
-                    <span className="font-mono text-xs text-[#52525b] group-hover:text-[#6366f1] flex items-center gap-1 ml-auto" style={{ transition: "color 160ms var(--ease-out)" }}>
-                      GitHub <ExternalLink size={10} className="arrow" />
+        <details>
+          <summary className="cursor-pointer font-mono text-xs text-[#8b8b95]">all other projects</summary>
+          {groups.map(({ heading, projects }) => (
+            <section key={heading} className="mt-5">
+              <h3 className="font-mono text-xs uppercase text-[#8b8b95] mb-2">{heading}</h3>
+              <div className="border border-[#1a1a1a] rounded-lg bg-[#0d0d0d]">
+                {projects.map((p) => (
+                  <div key={p.name} className="group flex flex-wrap items-center gap-3 px-5 py-3.5 border-b last:border-b-0 border-[#1a1a1a] hover:bg-[#111111]">
+                    <span className="font-mono text-sm text-[#a1a1aa] min-w-[140px] flex items-center gap-2">
+                      {p.caseStudy ? <Link href={p.caseStudy} className="hover:underline">{p.name}</Link> : p.name}
+                      {p.note && (
+                        <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded border border-[#f59e0b]/40 text-[#f59e0b] bg-[#f59e0b]/5 tracking-widest uppercase">
+                          {p.note}
+                        </span>
+                      )}
                     </span>
-                  )}
-                </>
-              );
-              return p.github ? (
-                <a key={p.name} href={p.github} target="_blank" rel="noopener noreferrer" className={rowClass} style={rowStyle}>
-                  {inner}
-                </a>
-              ) : (
-                <div key={p.name} className={rowClass} style={rowStyle}>
-                  {inner}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+                    <div className="flex flex-wrap gap-2 flex-1">
+                      {p.stack.map((s) => (
+                        <span key={s} className="font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[#27272a] text-[#8b8b95] bg-[#111111]">{s}</span>
+                      ))}
+                    </div>
+                    {p.github && (
+                      <a href={p.github} target="_blank" rel="noopener noreferrer" aria-label={p.name + " on GitHub"} className="font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] flex items-center gap-1 ml-auto">
+                        GitHub <ExternalLink size={10} />
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+        </details>
       </div>
     </section>
   );

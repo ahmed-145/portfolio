@@ -97,7 +97,7 @@ body::before {
 
 .cursor-blink {
   animation: blink 1s step-end infinite;
-  color: #6366f1;
+  color: #818cf8;
   font-weight: 300;
 }
 
@@ -385,7 +385,7 @@ body::before {
     border-radius: 999px;
     border: 1px solid #1a1a1a;
     background: #111111;
-    color: #71717a;
+    color: #a1a1aa;
     cursor: pointer;
     transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
     white-space: nowrap;
@@ -534,10 +534,10 @@ body::before {
   background-color: rgba(99, 102, 241, 0.09);
 }
 .cmd-item[data-selected="true"] .cmd-arrow {
-  color: #6366f1 !important;
+  color: #818cf8 !important;
 }
 .cmd-item[data-selected="true"] .cmd-icon svg {
-  color: #6366f1 !important;
+  color: #818cf8 !important;
 }
 @media (max-width: 600px) {
   .cmd-panel {

@@ -31,7 +31,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={setSectionRef}
-      className="hero-spotlight relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern"
+      className="hero-spotlight relative min-h-[100svh] flex items-center justify-center overflow-hidden grid-pattern"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a] pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-[#0a0a0a] pointer-events-none" />
@@ -44,7 +44,7 @@ export default function Hero() {
       />
 
       <div className={`relative z-10 text-center px-6 reveal ${inView ? "in-view" : ""}`}>
-        <p className="font-mono text-sm text-[#71717a] mb-4 tracking-[0.2em] uppercase">
+        <p className="font-mono text-lg sm:text-xl text-[#d4d4d8] mb-4 tracking-[0.18em] uppercase">
           Ahmed Mahmoud Abbas
         </p>
 
@@ -59,7 +59,7 @@ export default function Hero() {
           {line2.map((w, i) => (
             <Fragment key={`l2-${i}`}>
               <span
-                className="text-[#6366f1]"
+                className="text-[#818cf8]"
                 style={{ ["--word-index" as string]: line1.length + i }}
               >
                 {w}
@@ -73,7 +73,7 @@ export default function Hero() {
           >|</span>
         </h1>
 
-        <p className="mt-6 text-[#71717a] text-base md:text-lg mx-auto leading-relaxed text-center">
+        <p className="mt-6 text-[#a1a1aa] text-base md:text-lg mx-auto leading-relaxed text-center">
           <span className="block">Backend &amp; DevOps Engineer &nbsp;·&nbsp; BSc CS · KSIU &nbsp;·&nbsp; Cairo, Egypt</span>
           <span className="block mt-1">Graduated Jun 2026 &nbsp;—&nbsp; available now for the right opportunity</span>
         </p>
@@ -81,10 +81,10 @@ export default function Hero() {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             ref={cvRef}
-            href="/Ahmed_Mahmoud_Abbas_Local.pdf"
-            download="Ahmed_Mahmoud_Abbas_Resume.pdf"
+            href="/Ahmed_Mahmoud_Abbas_CV.pdf"
+            download="Ahmed_Mahmoud_Abbas_CV.pdf"
             aria-label="Download Resume PDF"
-            className="magnetic pressable inline-flex items-center gap-2 px-6 py-3 bg-[#6366f1] text-white font-mono text-sm font-medium rounded-lg hover:bg-[#5254cc]"
+            className="magnetic pressable inline-flex items-center gap-2 px-6 py-3 bg-[#4f46e5] text-white font-mono text-sm font-medium rounded-lg hover:bg-[#4338ca]"
           >
             <Download size={16} aria-hidden="true" />
             Download CV
@@ -94,7 +94,7 @@ export default function Hero() {
             href="https://github.com/ahmed-145"
             target="_blank"
             rel="noopener noreferrer"
-            className="magnetic pressable inline-flex items-center gap-2 px-6 py-3 border border-[#3f3f46] text-[#f4f4f5] font-mono text-sm font-medium rounded-lg hover:border-[#6366f1] hover:text-[#6366f1]"
+            className="magnetic pressable inline-flex items-center gap-2 px-6 py-3 border border-[#3f3f46] text-[#f4f4f5] font-mono text-sm font-medium rounded-lg hover:border-[#6366f1] hover:text-[#818cf8]"
           >
             <ExternalLink size={16} aria-hidden="true" />
             GitHub
@@ -106,7 +106,7 @@ export default function Hero() {
             href="https://www.linkedin.com/in/ahmed-mahmoud-abbas/"
             target="_blank"
             rel="noopener noreferrer"
-            className="link-arrow inline-flex items-center gap-1 text-[#71717a] font-mono text-xs hover:text-[#6366f1] tracking-wider"
+            className="link-arrow inline-flex items-center gap-1 text-[#a1a1aa] font-mono text-xs hover:text-[#818cf8] tracking-wider"
           >
             <span className="hidden sm:inline">linkedin.com/in/ahmed-mahmoud-abbas</span>
             <span className="sm:hidden">LinkedIn</span>
@@ -118,16 +118,16 @@ export default function Hero() {
               const e = new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true });
               window.dispatchEvent(e);
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-[#3f3f46] hover:text-[#6366f1]"
+            className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8]"
             style={{ transition: "color 160ms var(--ease-out)", background: "none", border: "none", cursor: "pointer", padding: 0 }}
           >
-            <kbd className="px-1.5 py-0.5 rounded border border-[#2a2a2a] text-[#3f3f46] font-mono" style={{ fontSize: "10px" }}>⌘K</kbd>
+            <kbd className="px-1.5 py-0.5 rounded border border-[#2a2a2a] text-[#8b8b95] font-mono" style={{ fontSize: "10px" }}>⌘K</kbd>
             search
           </button>
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#3f3f46]">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[#8b8b95]">
         <span className="font-mono text-xs">scroll</span>
         <div className="w-px h-8 bg-gradient-to-b from-[#3f3f46] to-transparent" />
       </div>
