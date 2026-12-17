@@ -35,12 +35,13 @@ export default function Home() {
         <p className="measure">1,752</p><p className="label">Requests per second</p><nav><Link href="/projects/url-shortener">Read case study</Link><a href="https://github.com/ahmed-145/containerized-url-shortener-monnitoring">Repository</a></nav></div><LoadFigure /></article>
       <Projects />
     </section>
-    <section className="block-section" id="about"><h2 id="skills">How I build</h2><p className="muted">TODO — workflow notes to come.</p></section>
+    <section className="block-section" id="about"><h2 id="skills">How I build</h2><p>I use a coding agent as the typist and keep the judgement myself. Every number I publish comes from a run I can point at, and when a claim and the repository disagree, the repository wins. I test a feature before I trust it, and a green build is the floor rather than the finish. I would rather ship one thing I can measure than five I can only describe.</p></section>
     <section className="block-section" id="experience"><h2>Experience and education</h2>
       <div className="career"><strong>Raya IT</strong><span>Automation &amp; Agentic AI Trainee</span><time>Sep 2026 – Present</time></div>
       <div className="career"><strong>Digital Egypt Pioneers Initiative (MCIT – EYouth)</strong><span>DevOps Engineering Trainee</span><time>Jun 2025 – Dec 2025</time></div>
       <div className="career"><strong>NBK Egypt</strong><span>R&amp;D Intern · Development &amp; Application Management</span><time>Aug – Sep 2025</time></div>
       <div className="career"><strong>Emkay Foods</strong><span>Information Technology Intern</span><time>Aug 2024</time></div>
+      <h3 className="label small education-label">Education</h3>
       <div className="career" id="recognition"><strong>KSIU</strong><span>BSc Computer Science · Software Engineering</span><time>Jun 2026</time></div>
     </section>
     <section className="block-section"><h2>Writing</h2><nav><Link href="/blog">Technical writing</Link><Link id="currently" href="/now">What I’m doing now</Link></nav></section>
