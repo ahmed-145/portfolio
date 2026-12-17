@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
 
 interface Stat {
   value: string;
@@ -34,12 +33,6 @@ interface CaseStudy {
   highlights: { title: string; body: string }[];
   results: string[];
 }
-
-const BADGE_STYLES = {
-  green: "border-[#4ade80] text-[#4ade80] bg-[#4ade80]/5",
-  cyan: "border-[#22d3ee] text-[#22d3ee] bg-[#22d3ee]/5",
-  amber: "border-[#f59e0b] text-[#f59e0b] bg-[#f59e0b]/5",
-};
 
 const CASE_STUDIES: Record<string, CaseStudy> = {
   "acr-qa": {
@@ -463,187 +456,19 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   const study = CASE_STUDIES[params.slug];
   if (!study) notFound();
 
-  return (
-    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-10 md:py-14 px-6">
-      <div className="max-w-[800px] mx-auto">
-        {/* Back link */}
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] mb-12 group"
-          style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-        >
-          <span
-            className="group-hover:-translate-x-1"
-            style={{ display: "inline-block", transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-          >
-            ←
-          </span>
-          back to projects
-        </Link>
-
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex flex-wrap items-start gap-3 mb-4">
-            <h1 className="font-mono text-3xl md:text-4xl font-bold text-[#f4f4f5]">
-              {study.name}
-            </h1>
-            {study.badge && (
-              <span
-                className={`font-mono text-[10px] font-bold px-2.5 py-1 rounded border tracking-widest uppercase whitespace-nowrap mt-1 ${BADGE_STYLES[study.badgeColor ?? "cyan"]}`}
-              >
-                {study.badge}
-              </span>
-            )}
-          </div>
-          <p className="font-mono text-[#818cf8] text-sm md:text-base mb-6">{study.oneliner}</p>
-          <div className="flex flex-wrap gap-2 mb-6">
-            {study.stack.map((s) => (
-              <span
-                key={s}
-                className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded border border-[#6366f1]/30 text-[#818cf8] bg-[#6366f1]/5"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-          <a
-            href={study.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#818cf8]"
-            style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-          >
-            <ExternalLink size={14} />
-            View on GitHub
-          </a>
-        </div>
-
-        {/* Stats */}
-        {study.stats && (
-          <div className="flex flex-wrap gap-4 mb-12">
-            {study.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="flex-1 min-w-[120px] bg-[#111111] border border-[#1a1a1a] rounded-lg p-4 text-center"
-              >
-                <div className="font-mono text-2xl font-bold text-[#818cf8]">{stat.value}</div>
-                <div className="font-mono text-xs text-[#a1a1aa] mt-1 uppercase tracking-wider">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Divider line */}
-        <div className="border-t border-[#1a1a1a] mb-12" />
-
-        {/* Overview */}
-        <section className="mb-10">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">overview</h2>
-          <p className="text-[#a1a1aa] leading-relaxed">{study.overview}</p>
-        </section>
-
-        {/* Problem */}
-        <section className="mb-10">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">the problem</h2>
-          <p className="text-[#a1a1aa] leading-relaxed">{study.problem}</p>
-          {params.slug === "acr-qa" && (
-            <a className="text-sm text-[#818cf8] underline" href="https://github.com/ahmed-145/ACR-QA/blob/c4d9bb576f32d8a845a080f9af68a4fa3b04bbe3/docs/evaluation/EVALUATION.md#0-evaluation-methodology--two-layer-design">
-              ACR-QA evaluation report
-            </a>
-          )}
-        </section>
-
-        {/* Solution */}
-        <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">the solution</h2>
-          <p className="text-[#a1a1aa] leading-relaxed">{study.solution}</p>
-        </section>
-
-        {/* Architecture */}
-        <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-6">architecture</h2>
-          <div className="bg-[#0d0d0d] border border-[#1a1a1a] rounded-lg p-6 space-y-4">
-            {study.architecture.map((layer, li) => (
-              <div key={li}>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[#8b8b95] mb-2">
-                  {layer.label}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {layer.nodes.map((node) => (
-                    <div
-                      key={node.name}
-                      className={`px-3 py-2 rounded border font-mono text-sm ${
-                        node.accent
-                          ? "border-[#6366f1]/50 bg-[#6366f1]/8 text-[#f4f4f5]"
-                          : "border-[#2a2a2a] bg-[#111111] text-[#a1a1aa]"
-                      }`}
-                    >
-                      <div className={node.accent ? "text-[#f4f4f5]" : "text-[#a1a1aa]"}>{node.name}</div>
-                      {node.sub && (
-                        <div
-                          className={`text-[10px] mt-0.5 ${node.accent ? "text-[#818cf8]" : "text-[#8b8b95]"}`}
-                        >
-                          {node.sub}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                {li < study.architecture.length - 1 && (
-                  <div className="text-[#8b8b95] font-mono text-xs mt-3 pl-2">↓</div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Technical Highlights */}
-        <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-6">technical highlights</h2>
-          <div className="space-y-6">
-            {study.highlights.map((h, i) => (
-              <div key={i} className="border-l-2 border-[#6366f1]/40 pl-5">
-                <h3 className="font-mono text-sm font-bold text-[#f4f4f5] mb-2">{h.title}</h3>
-                <p className="text-sm text-[#a1a1aa] leading-relaxed">{h.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Results */}
-        <section className="mb-12">
-          <h2 className="font-mono text-xs uppercase tracking-widest text-[#8b8b95] mb-4">results</h2>
-          <ul className="space-y-2.5">
-            {study.results.map((r, i) => (
-              <li key={i} className="flex gap-3 text-sm text-[#a1a1aa] leading-relaxed">
-                <span className="text-[#818cf8] mt-0.5 shrink-0">→</span>
-                <span>{r}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Footer */}
-        <div className="pt-8 border-t border-[#1a1a1a] flex flex-wrap gap-4 items-center justify-between">
-          <Link
-            href="/#projects"
-            className="font-mono text-sm text-[#8b8b95] hover:text-[#818cf8]"
-            style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-          >
-            ← all projects
-          </Link>
-          <a
-            href={study.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-sm text-[#a1a1aa] hover:text-[#818cf8]"
-            style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-          >
-            <ExternalLink size={14} />
-            GitHub
-          </a>
-        </div>
-      </div>
-    </main>
-  );
+  return <main className="document">
+    <Link href="/#projects">← Back to projects</Link>
+    <h1>{study.name}</h1><p className="label">{study.badge}</p><p>{study.oneliner}</p>
+    <p className="tags">{study.stack.join(" · ")}</p><a href={study.github}>View on GitHub</a>
+    {study.stats && <dl className="facts">{study.stats.map(stat => <div key={stat.label}><dt className="label">{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+    <section><h2>Overview</h2><p>{study.overview}</p></section>
+    <section><h2>The problem</h2><p>{study.problem}</p>
+      {params.slug === "acr-qa" && <a href="https://github.com/ahmed-145/ACR-QA/blob/c4d9bb576f32d8a845a080f9af68a4fa3b04bbe3/docs/evaluation/EVALUATION.md#0-evaluation-methodology--two-layer-design">ACR-QA evaluation report</a>}
+    </section>
+    <section><h2>The solution</h2><p>{study.solution}</p></section>
+    <section><h2>Architecture</h2>{study.architecture.map(layer => <div key={layer.label}><h3>{layer.label}</h3><p>{layer.nodes.map(n => n.name + (n.sub ? " (" + n.sub + ")" : "")).join(" · ")}</p></div>)}</section>
+    <section><h2>Technical highlights</h2>{study.highlights.map(h => <div key={h.title}><h3>{h.title}</h3><p>{h.body}</p></div>)}</section>
+    <section><h2>Results</h2><ul>{study.results.map(r => <li key={r}>{r}</li>)}</ul></section>
+    <nav><Link href="/#projects">All projects</Link><a href={study.github}>GitHub</a></nav>
+  </main>;
 }

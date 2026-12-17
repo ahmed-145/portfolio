@@ -15,67 +15,23 @@ export async function GET(req: NextRequest) {
         style={{
           width: "1200px",
           height: "630px",
-          backgroundColor: "#0a0a0a",
+          backgroundColor: "#FAF9F7",
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          fontFamily: "ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace",
+          fontFamily: "sans-serif",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Grid pattern */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(99,102,241,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.045) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
-        {/* Vignette */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 35%, rgba(10,10,10,0.85) 100%)",
-          }}
-        />
-        {/* Indigo glow */}
-        <div
-          style={{
-            position: "absolute",
-            top: "-80px",
-            left: "160px",
-            width: "500px",
-            height: "500px",
-            background: "radial-gradient(circle, rgba(99,102,241,0.14), transparent 65%)",
-            borderRadius: "999px",
-          }}
-        />
-        {/* Cyan accent glow bottom-right */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-60px",
-            right: "100px",
-            width: "300px",
-            height: "300px",
-            background: "radial-gradient(circle, rgba(34,211,238,0.06), transparent 65%)",
-            borderRadius: "999px",
-          }}
-        />
-
         {/* Content */}
         <div style={{ position: "relative", display: "flex", flexDirection: "column" }}>
           {/* Name label */}
           <div
             style={{
-              fontSize: "15px",
-              color: "#a1a1aa",
+              fontSize: "13px",
+              color: "#6B6B66",
               letterSpacing: "0.22em",
               textTransform: "uppercase",
               marginBottom: "28px",
@@ -84,16 +40,16 @@ export async function GET(req: NextRequest) {
               gap: "14px",
             }}
           >
-            <div style={{ width: "28px", height: "2px", backgroundColor: "#6366f1" }} />
+            <div style={{ width: "28px", height: "2px", backgroundColor: "#E5E2DC" }} />
             Ahmed Mahmoud Abbas
           </div>
 
           {/* Hash + main headline */}
           <div
             style={{
-              fontSize: title.length > 30 ? "54px" : "68px",
+              fontSize: "72px",
               fontWeight: "bold",
-              color: "#f4f4f5",
+              color: "#14161A",
               lineHeight: "1.05",
               marginBottom: "20px",
               display: "flex",
@@ -101,12 +57,11 @@ export async function GET(req: NextRequest) {
               gap: "14px",
             }}
           >
-            <span style={{ color: "#818cf8" }}>#</span>
             <span>{title}</span>
           </div>
 
           {/* Subtitle */}
-          <div style={{ fontSize: "22px", color: "#818cf8", marginBottom: "44px" }}>
+          <div style={{ fontSize: "17px", color: "#14161A", marginBottom: "44px" }}>
             {subtitle}
           </div>
 
@@ -117,11 +72,11 @@ export async function GET(req: NextRequest) {
                 key={tag}
                 style={{
                   padding: "6px 14px",
-                  border: "1px solid rgba(99,102,241,0.35)",
+                  border: "1px solid #E5E2DC",
                   borderRadius: "6px",
                   fontSize: "13px",
-                  color: "#818cf8",
-                  backgroundColor: "rgba(99,102,241,0.05)",
+                  color: "#14161A",
+                  backgroundColor: "transparent",
                 }}
               >
                 {tag}
@@ -137,24 +92,13 @@ export async function GET(req: NextRequest) {
             bottom: "46px",
             right: "80px",
             fontSize: "13px",
-            color: "#8b8b95",
+            color: "#6B6B66",
             letterSpacing: "0.05em",
           }}
         >
           portfolio-azure-beta-0b60zh90oz.vercel.app
         </div>
 
-        {/* Left accent bar */}
-        <div
-          style={{
-            position: "absolute",
-            left: "0",
-            top: "120px",
-            bottom: "120px",
-            width: "4px",
-            background: "linear-gradient(to bottom, #6366f1, rgba(99,102,241,0))",
-          }}
-        />
       </div>
     ),
     { width: 1200, height: 630 }

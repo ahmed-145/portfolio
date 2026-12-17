@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
-import { Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
+const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
 
 const inter = Inter({
   subsets: ["latin"],
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-  colorScheme: "dark",
+  themeColor: "#FAF9F7",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -56,12 +56,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistMono.variable} ${inter.variable}`}>
-      <body className="bg-[#0a0a0a] text-[#f4f4f5] antialiased">
-        <noscript>
-          <style>{`.reveal,.stagger>*,.word-stagger>span{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <SmoothScroll />
+    <html lang="en" className={`${GeistMono.variable} ${inter.variable} ${fraunces.variable}`}>
+      <body>
         {children}
       </body>
     </html>

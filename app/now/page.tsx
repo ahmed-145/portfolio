@@ -1,3 +1,4 @@
+import { OpenContributions } from "@/components/OpenSource";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -60,79 +61,8 @@ const NOW_ENTRIES = [
 ];
 
 export default function NowPage() {
-  return (
-    <main className="min-h-screen bg-[#0a0a0a] text-[#f4f4f5] py-10 md:py-14 px-6">
-      <div className="max-w-[720px] mx-auto">
-        {/* Back link */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#8b8b95] hover:text-[#818cf8] mb-12 group"
-          style={{ transition: "color 160ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-        >
-          <span
-            className="group-hover:-translate-x-1"
-            style={{ display: "inline-block", transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)" }}
-          >
-            ←
-          </span>
-          back to portfolio
-        </Link>
-
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="font-mono text-3xl md:text-4xl font-bold text-[#f4f4f5] mb-3">
-            <span className="text-[#818cf8]">#</span> now
-          </h1>
-          <p className="font-mono text-sm text-[#8b8b95]">
-            What I&apos;m focused on right now. Last updated: December 2026, Cairo, Egypt.
-          </p>
-          <p className="font-mono text-xs text-[#8b8b95] mt-1">
-            Inspired by{" "}
-            <a
-              href="https://nownownow.com/about"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-[#818cf8]"
-              style={{ transition: "color 160ms" }}
-            >
-              Derek Sivers&apos; /now movement
-            </a>
-          </p>
-        </div>
-
-        {/* Entries */}
-        <div className="space-y-10">
-          {NOW_ENTRIES.map(({ category, items }) => (
-            <div key={category}>
-              <h2 className="font-mono text-xs uppercase tracking-widest text-[#818cf8] mb-4">
-                {category.replace(/_/g, " ")}
-              </h2>
-              <ul className="space-y-3">
-                {items.map((item, i) => (
-                  <li key={i} className="flex gap-3 text-[#a1a1aa] text-sm leading-relaxed">
-                    <span className="text-[#818cf8] mt-0.5 shrink-0">→</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Footer */}
-        <div className="mt-16 pt-8 border-t border-[#1a1a1a]">
-          <p className="font-mono text-xs text-[#8b8b95]">
-            If what I&apos;m doing resonates with what you&apos;re building —{" "}
-            <a
-              href="mailto:ahmedabbass871@gmail.com"
-              className="text-[#818cf8] hover:underline"
-            >
-              let&apos;s talk
-            </a>
-            .
-          </p>
-        </div>
-      </div>
-    </main>
-  );
+  return <main className="document"><Link href="/">← Home</Link><h1>Now</h1>
+    <p>Last updated December 2026, Cairo, Egypt. <a href="https://nownownow.com/about">About now pages</a></p>
+    {NOW_ENTRIES.map(group => <section key={group.category}><h2>{group.category.replace(/_/g, " ")}</h2><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></section>)}
+    <OpenContributions /><a href="mailto:ahmedabbass871@gmail.com">Email</a></main>;
 }
