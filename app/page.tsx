@@ -29,7 +29,7 @@ export default function Home() {
           <nav><Link href="/projects/acr-qa">Read case study</Link><a href="https://github.com/ahmed-145/ACR-QA">Repository</a></nav>
         </div>
         <figure className="artifact"><a href="/artifacts/acr-qa-scan.png"><img src="/artifacts/acr-qa-scan.png" alt="ACR-QA local scan findings and quality gate result" style={{ display: "block", width: "100%", height: "auto", marginBottom: "1rem" }} /></a>
-          <p className="label">Local scan of samples/local-scan, the intentionally vulnerable sample: two high findings, so the gate blocks the build.</p>
+          <p className="label" style={{ marginBottom: "0.75rem" }}>Local scan of samples/local-scan, the intentionally vulnerable sample: two high findings, so the gate blocks the build.</p>
           <figcaption>Self-evaluated · RealVuln 2026</figcaption>
           <dl className="artifact-list"><div><dt>Recall · 22 apps</dt><dd>58.8%</dd></div><div><dt>Recall · 16 held-out repos</dt><dd>53.0%</dd></div><div><dt>Confirmed precision · separate 30-repo corpus</dt><dd>96.4%</dd></div></dl>
         </figure>
