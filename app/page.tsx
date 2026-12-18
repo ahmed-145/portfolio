@@ -18,7 +18,8 @@ export default function Home() {
           <p className="measure">8 of 10</p><p className="label">Replay fixtures ranked first</p>
           <nav><a href="https://oncall-triage-agent.vercel.app">Live demo</a><a href="https://github.com/ahmed-145/oncall-triage-agent">Repository</a></nav>
         </div>
-        <figure className="artifact"><figcaption>Replay evaluation</figcaption><dl className="artifact-list">
+        <figure className="artifact"><a href="/artifacts/oncall-report.png"><img src="/artifacts/oncall-report.png" alt="Container-memory incident report ranking a memory-limit failure first at 90% confidence" style={{ display: "block", width: "100%", height: "auto", marginBottom: "1rem" }} /></a>
+          <figcaption>Replay evaluation</figcaption><dl className="artifact-list">
           <div><dt>Expected cause ranked first</dt><dd>8 / 10</dd></div><div><dt>Expected cause in top three</dt><dd>9 / 10</dd></div><div><dt>Model tokens used</dt><dd>0</dd></div>
         </dl></figure>
       </article>
@@ -27,7 +28,8 @@ export default function Home() {
           <p className="measure">58.8%</p><p className="label">Recall on 22 RealVuln apps</p>
           <nav><Link href="/projects/acr-qa">Read case study</Link><a href="https://github.com/ahmed-145/ACR-QA">Repository</a></nav>
         </div>
-        <figure className="artifact"><figcaption>Self-evaluated · RealVuln 2026</figcaption>
+        <figure className="artifact"><a href="/artifacts/acr-qa-scan.png"><img src="/artifacts/acr-qa-scan.png" alt="ACR-QA local scan findings and quality gate result" style={{ display: "block", width: "100%", height: "auto", marginBottom: "1rem" }} /></a>
+          <figcaption>Self-evaluated · RealVuln 2026</figcaption>
           <dl className="artifact-list"><div><dt>Recall · 22 apps</dt><dd>58.8%</dd></div><div><dt>Recall · 16 held-out repos</dt><dd>53.0%</dd></div><div><dt>Confirmed precision · separate 30-repo corpus</dt><dd>96.4%</dd></div></dl>
         </figure>
       </article>

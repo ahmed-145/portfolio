@@ -16,7 +16,8 @@ export default function LoadFigure() {
     return () => observer.disconnect();
   }, []);
   return <figure ref={ref} className="artifact load">
-    <figcaption>Apache Bench · POST /api/shorten</figcaption>
+    <a href="/artifacts/depi-dashboard.png"><img src="/artifacts/depi-dashboard.png" alt="Grafana dashboard showing the local URL shortener after the Apache Bench run" style={{ display: "block", width: "100%", height: "auto", marginBottom: "1rem" }} /></a>
+          <figcaption>Apache Bench · POST /api/shorten</figcaption>
     <svg viewBox="0 0 360 104" role="img" aria-label="Throughput rose from 1,128 req/s at 10 users to 1,606 at 50 and 1,752 at 100.">
       <path d="M12 24H348 M12 58H348 M12 92H348" fill="none" stroke="#44464a"/>
       <path className="trace" pathLength="1" d="M12 82 L161 39 L348 26" fill="none" stroke="#6366F1" strokeWidth="3"/>
