@@ -14,7 +14,7 @@ export default function About() {
             on the RealVuln 2026 set at $0, shipped four prototypes to{" "}
             <span className="text-[#818cf8] font-medium">NBK Egypt&apos;s</span> internal teams,
             and delivered a full observability stack handling{" "}
-            <span className="text-[#f4f4f5]">1,752 req/sec</span> at 100 concurrent users with P95 at 68 ms under
+            <span className="text-[#f4f4f5]">1,752 req/sec</span> at 100 concurrent users under
             Egypt&apos;s nationally sponsored{" "}
             <span className="text-[#818cf8] font-medium">DEPI program</span>.
           </p>
