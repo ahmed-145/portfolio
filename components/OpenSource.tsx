@@ -28,6 +28,11 @@ export default function OpenSource() {
       <span title={summary}><span className="long">{label}</span><span className="short">{short}</span></span>
       <time dateTime={date}><span className="long">{dateFormat.format(new Date(date))}</span><span className="short">{date}</span></time>
     </li>)}</ul>
+    <details className="pending"><summary>Six more are open and waiting on review</summary>
+      <ul>{open.map(({ repo, number, summary }) => <li key={`${repo}#${number}`}>
+        <a href={`https://github.com/${repo}/pull/${number}`}>{repo} #{number}</a><span>{summary}</span>
+      </li>)}</ul>
+    </details>
   </section>;
 }
 
