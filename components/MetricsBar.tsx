@@ -1,6 +1,6 @@
 const stats = [
   ["1,752", "req/s at 100 concurrent users"], ["58.8%", "recall on 22 apps"],
-  ["3,058", "tests passing"], ["3", "merged upstream"],
+  ["3,058", "tests passing"], ["6", "merged upstream"],
 ];
 
 export default function MetricsBar() {
