@@ -32,7 +32,7 @@ export default function OpenSource() {
 }
 
 export function OpenContributions() {
-  return <section><h2>Open contributions</h2><p>27 pull requests, 16 merged.</p>
+  return <section><h2>Open contributions</h2><p>33 pull requests, 21 merged, 6 into other people&apos;s repositories.</p>
     <ul>{open.map(({repo, number, summary}) => <li key={repo}><a href={`https://github.com/${repo}/pull/${number}`}>{repo} #{number}</a> · {summary}</li>)}</ul>
   </section>;
 }
