@@ -2,7 +2,7 @@
 
 Personal portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
 
-**Live:** [portfolio-azure-beta-0b60zh90oz.vercel.app](https://portfolio-azure-beta-0b60zh90oz.vercel.app)
+**Live:** [ahmed-145.vercel.app](https://ahmed-145.vercel.app)
 
 ---
 
@@ -17,15 +17,12 @@ Personal portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
 
 ## Sections
 
-- Hero — tagline, CV download, GitHub link
-- About — prose + terminal block
-- Featured Project — ACR-QA (graduation project)
-- Projects — 5 featured cards + 7 compact entries
-- Experience — DEPI, NBK Egypt, Emkay Foods
-- Skills — Languages, Backend, DevOps, Cloud & Infra, ML & AI, Mobile & Web
-- Recognition — ICPC ECPC 2024 Honorable Mention
-- Currently — what I'm working on outside of code
-- Contact — email, GitHub, LinkedIn, LeetCode
+- Hero — headline, the three merged upstream pull requests, and four measured numbers
+- Selected work — three numbered exhibits with real captures: oncall-triage-agent, ACR-QA, the DEPI URL shortener
+- Other projects — Nazir, Essi, Kim, ferrum, CineGraph, MinuteMark and the rest
+- How I build — how a coding agent is used, and why every published number comes from a run
+- Experience and education — Raya IT, DEPI, NBK Egypt, Emkay Foods, KSIU
+- Contact
 
 ## Local Development
 
