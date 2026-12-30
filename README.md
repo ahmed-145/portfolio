@@ -17,7 +17,7 @@ Personal portfolio website built with Next.js 14, TypeScript, and Tailwind CSS.
 
 ## Sections
 
-- Hero — headline, the three merged upstream pull requests, and four measured numbers
+- Hero — headline, the six merged upstream pull requests, and four measured numbers
 - Selected work — three numbered exhibits with real captures: oncall-triage-agent, ACR-QA, the DEPI URL shortener
 - Other projects — Nazir, Essi, Kim, ferrum, CineGraph, MinuteMark and the rest
 - How I build — how a coding agent is used, and why every published number comes from a run

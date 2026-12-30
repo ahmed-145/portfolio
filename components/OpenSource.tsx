@@ -22,7 +22,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 
 export default function OpenSource() {
   return <section className="evidence" id="open-source">
-    <p>Six of my 41 pull requests were merged into other people&apos;s projects.</p>
+    <p>Six of my 36 pull requests were merged into other people&apos;s projects.</p>
     <ul>{merged.map(({ repo, number, date, label, short, summary }) => <li key={`${repo}#${number}`}>
       <a href={`https://github.com/${repo}/pull/${number}`}><span>{repo}</span> #{number}</a>
       <span title={summary}><span className="long">{label}</span><span className="short">{short}</span></span>
@@ -37,7 +37,7 @@ export default function OpenSource() {
 }
 
 export function OpenContributions() {
-  return <section><h2>Open contributions</h2><p>41 pull requests, 29 merged, 6 into other people&apos;s repositories.</p>
+  return <section><h2>Open contributions</h2><p>36 pull requests, 24 merged, 6 into other people&apos;s repositories.</p>
     <ul>{open.map(({repo, number, summary}) => <li key={repo}><a href={`https://github.com/${repo}/pull/${number}`}>{repo} #{number}</a> · {summary}</li>)}</ul>
   </section>;
 }
