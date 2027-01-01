@@ -1,16 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { Fraunces, Inter } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 import ThemeToggle from "@/components/ThemeToggle";
 import Reveal from "@/components/Reveal";
 const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 const SITE_URL = "https://ahmed-145.vercel.app";
 const TITLE = "Ahmed Mahmoud Abbas — Backend & DevOps Engineer";
@@ -58,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistMono.variable} ${inter.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fraunces.variable} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{

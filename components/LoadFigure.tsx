@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Shot from "./Shot";
 
-export default function LoadFigure() {
+export default function LoadFigure({ bold = false }: { bold?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const figure = ref.current;
@@ -16,7 +17,7 @@ export default function LoadFigure() {
     return () => observer.disconnect();
   }, []);
   return <figure ref={ref} className="artifact load">
-    <a href="/artifacts/depi-dashboard.png"><img src="/artifacts/depi-dashboard.png" alt="Grafana dashboard showing the local URL shortener after the Apache Bench run" style={{ display: "block", width: "100%", height: "auto", marginBottom: "1rem" }} /></a>
+    <a href="/artifacts/depi-dashboard.png"><Shot layout={bold ? "boldLoad" : "artifact"} name="depi-dashboard" width={1100} height={764} alt="Grafana dashboard showing the local URL shortener after the Apache Bench run" /></a>
           <figcaption>Apache Bench · POST /api/shorten</figcaption>
     <svg viewBox="0 0 360 104" role="img" aria-label="Throughput rose from 1,128 req/s at 10 users to 1,606 at 50 and 1,752 at 100.">
       <path d="M12 24H348 M12 58H348 M12 92H348" fill="none" stroke="#44464a"/>

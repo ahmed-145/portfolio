@@ -21,18 +21,23 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
 });
 
 export default function OpenSource() {
-  return <section className="evidence" id="open-source">
-    <p>Six of my 36 pull requests were merged into other people&apos;s projects.</p>
-    <ul>{merged.map(({ repo, number, date, label, short, summary }) => <li key={`${repo}#${number}`}>
-      <a href={`https://github.com/${repo}/pull/${number}`}><span>{repo}</span> #{number}</a>
-      <span title={summary}><span className="long">{label}</span><span className="short">{short}</span></span>
-      <time dateTime={date}><span className="long">{dateFormat.format(new Date(date))}</span><span className="short">{date}</span></time>
-    </li>)}</ul>
-    <details className="pending"><summary>Six more are open and waiting on review</summary>
-      <ul>{open.map(({ repo, number, summary }) => <li key={`${repo}#${number}`}>
-        <a href={`https://github.com/${repo}/pull/${number}`}>{repo} #{number}</a><span>{summary}</span>
+  return <section className="block-section ledger" id="open-source" aria-labelledby="open-source-title">
+    <div className="ledger-inner">
+      <h2 id="open-source-title">Open source</h2>
+      <p className="ledger-lede">Six of my 36 pull requests were merged into other people&apos;s projects.</p>
+      <ul className="ledger-list">{merged.map(({ repo, number, date, label, short, summary }) => <li key={`${repo}#${number}`}>
+        <a className="ledger-repo" href={`https://github.com/${repo}/pull/${number}`} title={summary}>
+          <span className="ledger-slug">{repo}</span> <span className="ledger-num">#{number}</span>
+        </a>
+        <span className="ledger-what"><span className="long">{label}</span><span className="short">{short}</span></span>
+        <time dateTime={date}><span className="long">{dateFormat.format(new Date(date))}</span><span className="short">{date}</span></time>
       </li>)}</ul>
-    </details>
+      <details className="pending"><summary>Six more are open and waiting on review</summary>
+        <ul>{open.map(({ repo, number, summary }) => <li key={`${repo}#${number}`}>
+          <a href={`https://github.com/${repo}/pull/${number}`}>{repo} #{number}</a><span>{summary}</span>
+        </li>)}</ul>
+      </details>
+    </div>
   </section>;
 }
 
